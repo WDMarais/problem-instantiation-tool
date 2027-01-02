@@ -48,7 +48,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = - \\frac{1}{2}\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -60,9 +60,9 @@
      "memo_steps": [
       "m_{LN} = \\frac{9 - 6}{2 - (-4)} = \\frac{1}{2}",
       "\\tan\\alpha = m_{LN} = \\frac{1}{2}",
-      "\\alpha = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ",
-      "\\theta - \\alpha = 153.43^\\circ - 26.57^\\circ = 126.86^\\circ",
-      "L\\hat{N}S = 180^\\circ - 126.86^\\circ = 53.14^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "\\alpha = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ",
+      "\\theta - \\alpha = 153{,}43^\\circ - 26{,}57^\\circ = 126{,}86^\\circ",
+      "L\\hat{N}S = 180^\\circ - 126{,}86^\\circ = 53{,}14^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -109,7 +109,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(53.14^\\circ) = 106.28^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(53{,}14^\\circ) = 106{,}28^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -148,7 +148,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -158,7 +158,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = 180^\\circ - 126.86^\\circ = 53.14^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "L\\hat{N}S = 180^\\circ - 126{,}86^\\circ = 53{,}14^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -198,7 +198,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(53.14^\\circ) = 106.28^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(53{,}14^\\circ) = 106{,}28^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -342,7 +342,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = - \\frac{1}{7}\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{7}) = 180^\\circ - 8.13^\\circ = 171.87^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{7}) = 180^\\circ - 8{,}13^\\circ = 171{,}87^\\circ"
      ],
      "suffix": "3"
     },
@@ -354,9 +354,9 @@
      "memo_steps": [
       "m_{LN} = \\frac{1 - 3}{-6 - 0} = \\frac{1}{3}",
       "\\tan\\alpha = m_{LN} = \\frac{1}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ",
-      "\\theta - \\alpha = 171.87^\\circ - 18.43^\\circ = 153.44^\\circ",
-      "L\\hat{N}S = 180^\\circ - 153.44^\\circ = 26.56^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "\\alpha = \\tan^{-1}(\\frac{1}{3}) = 18{,}43^\\circ",
+      "\\theta - \\alpha = 171{,}87^\\circ - 18{,}43^\\circ = 153{,}44^\\circ",
+      "L\\hat{N}S = 180^\\circ - 153{,}44^\\circ = 26{,}56^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -403,7 +403,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(26.56^\\circ) = 53.12^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(26{,}56^\\circ) = 53{,}12^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -442,7 +442,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{7}) = 180^\\circ - 8.13^\\circ = 171.87^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{7}) = 180^\\circ - 8{,}13^\\circ = 171{,}87^\\circ"
      ],
      "suffix": "3"
     },
@@ -452,7 +452,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = 180^\\circ - 153.44^\\circ = 26.56^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "L\\hat{N}S = 180^\\circ - 153{,}44^\\circ = 26{,}56^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -492,7 +492,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(26.56^\\circ) = 53.12^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(26{,}56^\\circ) = 53{,}12^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -636,7 +636,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = -7\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(-7) = 180^\\circ - 81.87^\\circ = 98.13^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-7) = 180^\\circ - 81{,}87^\\circ = 98{,}13^\\circ"
      ],
      "suffix": "3"
     },
@@ -649,7 +649,7 @@
       "m_{LN} = \\frac{2 - 5}{-2 - 1} = 1",
       "\\tan\\alpha = m_{LN} = 1",
       "\\alpha = \\tan^{-1}(1) = 45^\\circ",
-      "L\\hat{N}S = \\theta - \\alpha = 98.13^\\circ - 45^\\circ = 53.13^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 98{,}13^\\circ - 45^\\circ = 53{,}13^\\circ"
      ],
      "suffix": "4"
     },
@@ -696,7 +696,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(53.13^\\circ) = 106.26^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(53{,}13^\\circ) = 106{,}26^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -735,7 +735,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(-7) = 180^\\circ - 81.87^\\circ = 98.13^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-7) = 180^\\circ - 81{,}87^\\circ = 98{,}13^\\circ"
      ],
      "suffix": "3"
     },
@@ -745,7 +745,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\theta - \\alpha = 98.13^\\circ - 45^\\circ = 53.13^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 98{,}13^\\circ - 45^\\circ = 53{,}13^\\circ"
      ],
      "suffix": "4"
     },
@@ -785,7 +785,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(53.13^\\circ) = 106.26^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(53{,}13^\\circ) = 106{,}26^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -929,7 +929,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = - \\frac{3}{4}\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36.87^\\circ = 143.13^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36{,}87^\\circ = 143{,}13^\\circ"
      ],
      "suffix": "3"
     },
@@ -941,9 +941,9 @@
      "memo_steps": [
       "m_{LN} = \\frac{-5 - (-6)}{0 - (-2)} = \\frac{1}{2}",
       "\\tan\\alpha = m_{LN} = \\frac{1}{2}",
-      "\\alpha = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ",
-      "\\theta - \\alpha = 143.13^\\circ - 26.57^\\circ = 116.56^\\circ",
-      "L\\hat{N}S = 180^\\circ - 116.56^\\circ = 63.44^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "\\alpha = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ",
+      "\\theta - \\alpha = 143{,}13^\\circ - 26{,}57^\\circ = 116{,}56^\\circ",
+      "L\\hat{N}S = 180^\\circ - 116{,}56^\\circ = 63{,}44^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -990,7 +990,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(63.44^\\circ) = 126.88^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(63{,}44^\\circ) = 126{,}88^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -1029,7 +1029,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36.87^\\circ = 143.13^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36{,}87^\\circ = 143{,}13^\\circ"
      ],
      "suffix": "3"
     },
@@ -1039,7 +1039,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = 180^\\circ - 116.56^\\circ = 63.44^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "L\\hat{N}S = 180^\\circ - 116{,}56^\\circ = 63{,}44^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -1079,7 +1079,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(63.44^\\circ) = 126.88^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(63{,}44^\\circ) = 126{,}88^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -1223,7 +1223,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = - \\frac{6}{7}\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{6}{7}) = 180^\\circ - 40.6^\\circ = 139.4^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{6}{7}) = 180^\\circ - 40{,}6^\\circ = 139{,}4^\\circ"
      ],
      "suffix": "3"
     },
@@ -1235,8 +1235,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{7 - 9}{-8 - (-7)} = 2",
       "\\tan\\alpha = m_{LN} = 2",
-      "\\alpha = \\tan^{-1}(2) = 63.43^\\circ",
-      "L\\hat{N}S = \\theta - \\alpha = 139.4^\\circ - 63.43^\\circ = 75.97^\\circ"
+      "\\alpha = \\tan^{-1}(2) = 63{,}43^\\circ",
+      "L\\hat{N}S = \\theta - \\alpha = 139{,}4^\\circ - 63{,}43^\\circ = 75{,}97^\\circ"
      ],
      "suffix": "4"
     },
@@ -1283,7 +1283,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(75.97^\\circ) = 151.94^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(75{,}97^\\circ) = 151{,}94^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -1322,7 +1322,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{6}{7}) = 180^\\circ - 40.6^\\circ = 139.4^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{6}{7}) = 180^\\circ - 40{,}6^\\circ = 139{,}4^\\circ"
      ],
      "suffix": "3"
     },
@@ -1332,7 +1332,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\theta - \\alpha = 139.4^\\circ - 63.43^\\circ = 75.97^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 139{,}4^\\circ - 63{,}43^\\circ = 75{,}97^\\circ"
      ],
      "suffix": "4"
     },
@@ -1372,7 +1372,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(75.97^\\circ) = 151.94^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(75{,}97^\\circ) = 151{,}94^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -1516,7 +1516,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = -7\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(-7) = 180^\\circ - 81.87^\\circ = 98.13^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-7) = 180^\\circ - 81{,}87^\\circ = 98{,}13^\\circ"
      ],
      "suffix": "3"
     },
@@ -1528,8 +1528,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{4 - 5}{5 - 2} = - \\frac{1}{3}",
       "\\tan\\alpha = m_{LN} = - \\frac{1}{3}\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18.43^\\circ = 161.57^\\circ",
-      "L\\hat{N}S = \\alpha - \\theta = 161.57^\\circ - 98.13^\\circ = 63.44^\\circ"
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18{,}43^\\circ = 161{,}57^\\circ",
+      "L\\hat{N}S = \\alpha - \\theta = 161{,}57^\\circ - 98{,}13^\\circ = 63{,}44^\\circ"
      ],
      "suffix": "4"
     },
@@ -1576,7 +1576,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(63.44^\\circ) = 126.88^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(63{,}44^\\circ) = 126{,}88^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -1615,7 +1615,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(-7) = 180^\\circ - 81.87^\\circ = 98.13^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-7) = 180^\\circ - 81{,}87^\\circ = 98{,}13^\\circ"
      ],
      "suffix": "3"
     },
@@ -1625,7 +1625,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\alpha - \\theta = 161.57^\\circ - 98.13^\\circ = 63.44^\\circ"
+      "L\\hat{N}S = \\alpha - \\theta = 161{,}57^\\circ - 98{,}13^\\circ = 63{,}44^\\circ"
      ],
      "suffix": "4"
     },
@@ -1665,7 +1665,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(63.44^\\circ) = 126.88^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(63{,}44^\\circ) = 126{,}88^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -1809,7 +1809,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = \\frac{5}{12}",
-      "\\theta = \\tan^{-1}(\\frac{5}{12}) = 22.62^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{5}{12}) = 22{,}62^\\circ"
      ],
      "suffix": "3"
     },
@@ -1821,8 +1821,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{-7 - 2}{0 - 6} = \\frac{3}{2}",
       "\\tan\\alpha = m_{LN} = \\frac{3}{2}",
-      "\\alpha = \\tan^{-1}(\\frac{3}{2}) = 56.31^\\circ",
-      "L\\hat{N}S = \\alpha - \\theta = 56.31^\\circ - 22.62^\\circ = 33.69^\\circ"
+      "\\alpha = \\tan^{-1}(\\frac{3}{2}) = 56{,}31^\\circ",
+      "L\\hat{N}S = \\alpha - \\theta = 56{,}31^\\circ - 22{,}62^\\circ = 33{,}69^\\circ"
      ],
      "suffix": "4"
     },
@@ -1869,7 +1869,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(33.69^\\circ) = 67.38^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(33{,}69^\\circ) = 67{,}38^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -1908,7 +1908,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{5}{12}) = 22.62^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{5}{12}) = 22{,}62^\\circ"
      ],
      "suffix": "3"
     },
@@ -1918,7 +1918,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\alpha - \\theta = 56.31^\\circ - 22.62^\\circ = 33.69^\\circ"
+      "L\\hat{N}S = \\alpha - \\theta = 56{,}31^\\circ - 22{,}62^\\circ = 33{,}69^\\circ"
      ],
      "suffix": "4"
     },
@@ -1958,7 +1958,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(33.69^\\circ) = 67.38^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(33{,}69^\\circ) = 67{,}38^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -2102,7 +2102,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = -3\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71{,}57^\\circ = 108{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -2114,8 +2114,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{7 - 3}{0 - (-2)} = 2",
       "\\tan\\alpha = m_{LN} = 2",
-      "\\alpha = \\tan^{-1}(2) = 63.43^\\circ",
-      "L\\hat{N}S = \\theta - \\alpha = 108.43^\\circ - 63.43^\\circ = 45^\\circ"
+      "\\alpha = \\tan^{-1}(2) = 63{,}43^\\circ",
+      "L\\hat{N}S = \\theta - \\alpha = 108{,}43^\\circ - 63{,}43^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -2201,7 +2201,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71{,}57^\\circ = 108{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -2211,7 +2211,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\theta - \\alpha = 108.43^\\circ - 63.43^\\circ = 45^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 108{,}43^\\circ - 63{,}43^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -2395,7 +2395,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = 13",
-      "\\theta = \\tan^{-1}(13) = 85.6^\\circ"
+      "\\theta = \\tan^{-1}(13) = 85{,}6^\\circ"
      ],
      "suffix": "3"
     },
@@ -2407,8 +2407,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{4 - 5}{6 - 3} = - \\frac{1}{3}",
       "\\tan\\alpha = m_{LN} = - \\frac{1}{3}\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18.43^\\circ = 161.57^\\circ",
-      "L\\hat{N}S = \\alpha - \\theta = 161.57^\\circ - 85.6^\\circ = 75.97^\\circ"
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18{,}43^\\circ = 161{,}57^\\circ",
+      "L\\hat{N}S = \\alpha - \\theta = 161{,}57^\\circ - 85{,}6^\\circ = 75{,}97^\\circ"
      ],
      "suffix": "4"
     },
@@ -2455,7 +2455,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(75.97^\\circ) = 151.94^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(75{,}97^\\circ) = 151{,}94^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -2494,7 +2494,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(13) = 85.6^\\circ"
+      "\\theta = \\tan^{-1}(13) = 85{,}6^\\circ"
      ],
      "suffix": "3"
     },
@@ -2504,7 +2504,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\alpha - \\theta = 161.57^\\circ - 85.6^\\circ = 75.97^\\circ"
+      "L\\hat{N}S = \\alpha - \\theta = 161{,}57^\\circ - 85{,}6^\\circ = 75{,}97^\\circ"
      ],
      "suffix": "4"
     },
@@ -2544,7 +2544,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(75.97^\\circ) = 151.94^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(75{,}97^\\circ) = 151{,}94^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -2688,7 +2688,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = - \\frac{1}{7}\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{7}) = 180^\\circ - 8.13^\\circ = 171.87^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{7}) = 180^\\circ - 8{,}13^\\circ = 171{,}87^\\circ"
      ],
      "suffix": "3"
     },
@@ -2701,8 +2701,8 @@
       "m_{LN} = \\frac{-4 - (-7)}{0 - (-3)} = 1",
       "\\tan\\alpha = m_{LN} = 1",
       "\\alpha = \\tan^{-1}(1) = 45^\\circ",
-      "\\theta - \\alpha = 171.87^\\circ - 45^\\circ = 126.87^\\circ",
-      "L\\hat{N}S = 180^\\circ - 126.87^\\circ = 53.13^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "\\theta - \\alpha = 171{,}87^\\circ - 45^\\circ = 126{,}87^\\circ",
+      "L\\hat{N}S = 180^\\circ - 126{,}87^\\circ = 53{,}13^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -2749,7 +2749,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(53.13^\\circ) = 106.26^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(53{,}13^\\circ) = 106{,}26^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -2788,7 +2788,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{7}) = 180^\\circ - 8.13^\\circ = 171.87^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{7}) = 180^\\circ - 8{,}13^\\circ = 171{,}87^\\circ"
      ],
      "suffix": "3"
     },
@@ -2798,7 +2798,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = 180^\\circ - 126.87^\\circ = 53.13^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "L\\hat{N}S = 180^\\circ - 126{,}87^\\circ = 53{,}13^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -2838,7 +2838,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(53.13^\\circ) = 106.26^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(53{,}13^\\circ) = 106{,}26^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -2982,7 +2982,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = - \\frac{9}{2}\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{9}{2}) = 180^\\circ - 77.47^\\circ = 102.53^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{9}{2}) = 180^\\circ - 77{,}47^\\circ = 102{,}53^\\circ"
      ],
      "suffix": "3"
     },
@@ -2994,8 +2994,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{-3 - 5}{-2 - (-6)} = -2",
       "\\tan\\alpha = m_{LN} = -2\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63.43^\\circ = 116.57^\\circ",
-      "L\\hat{N}S = \\alpha - \\theta = 116.57^\\circ - 102.53^\\circ = 14.04^\\circ"
+      "\\alpha = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63{,}43^\\circ = 116{,}57^\\circ",
+      "L\\hat{N}S = \\alpha - \\theta = 116{,}57^\\circ - 102{,}53^\\circ = 14{,}04^\\circ"
      ],
      "suffix": "4"
     },
@@ -3042,7 +3042,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(14.04^\\circ) = 28.08^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(14{,}04^\\circ) = 28{,}08^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -3081,7 +3081,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{9}{2}) = 180^\\circ - 77.47^\\circ = 102.53^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{9}{2}) = 180^\\circ - 77{,}47^\\circ = 102{,}53^\\circ"
      ],
      "suffix": "3"
     },
@@ -3091,7 +3091,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\alpha - \\theta = 116.57^\\circ - 102.53^\\circ = 14.04^\\circ"
+      "L\\hat{N}S = \\alpha - \\theta = 116{,}57^\\circ - 102{,}53^\\circ = 14{,}04^\\circ"
      ],
      "suffix": "4"
     },
@@ -3131,7 +3131,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(14.04^\\circ) = 28.08^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(14{,}04^\\circ) = 28{,}08^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -3275,7 +3275,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = -3\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71{,}57^\\circ = 108{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -3287,8 +3287,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{2 - 4}{3 - 4} = 2",
       "\\tan\\alpha = m_{LN} = 2",
-      "\\alpha = \\tan^{-1}(2) = 63.43^\\circ",
-      "L\\hat{N}S = \\theta - \\alpha = 108.43^\\circ - 63.43^\\circ = 45^\\circ"
+      "\\alpha = \\tan^{-1}(2) = 63{,}43^\\circ",
+      "L\\hat{N}S = \\theta - \\alpha = 108{,}43^\\circ - 63{,}43^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -3374,7 +3374,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71{,}57^\\circ = 108{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -3384,7 +3384,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\theta - \\alpha = 108.43^\\circ - 63.43^\\circ = 45^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 108{,}43^\\circ - 63{,}43^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -3568,7 +3568,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = - \\frac{1}{5}\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{5}) = 180^\\circ - 11.31^\\circ = 168.69^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{5}) = 180^\\circ - 11{,}31^\\circ = 168{,}69^\\circ"
      ],
      "suffix": "3"
     },
@@ -3580,8 +3580,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{-4 - (-1)}{2 - 0} = - \\frac{3}{2}",
       "\\tan\\alpha = m_{LN} = - \\frac{3}{2}\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56.31^\\circ = 123.69^\\circ",
-      "L\\hat{N}S = \\theta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45^\\circ"
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56{,}31^\\circ = 123{,}69^\\circ",
+      "L\\hat{N}S = \\theta - \\alpha = 168{,}69^\\circ - 123{,}69^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -3667,7 +3667,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{5}) = 180^\\circ - 11.31^\\circ = 168.69^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{5}) = 180^\\circ - 11{,}31^\\circ = 168{,}69^\\circ"
      ],
      "suffix": "3"
     },
@@ -3677,7 +3677,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\theta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 168{,}69^\\circ - 123{,}69^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -3861,7 +3861,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = \\frac{1}{3}",
-      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -3873,8 +3873,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{-7 - (-1)}{4 - 7} = 2",
       "\\tan\\alpha = m_{LN} = 2",
-      "\\alpha = \\tan^{-1}(2) = 63.43^\\circ",
-      "L\\hat{N}S = \\alpha - \\theta = 63.43^\\circ - 18.43^\\circ = 45^\\circ"
+      "\\alpha = \\tan^{-1}(2) = 63{,}43^\\circ",
+      "L\\hat{N}S = \\alpha - \\theta = 63{,}43^\\circ - 18{,}43^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -3960,7 +3960,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -3970,7 +3970,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\alpha - \\theta = 63.43^\\circ - 18.43^\\circ = 45^\\circ"
+      "L\\hat{N}S = \\alpha - \\theta = 63{,}43^\\circ - 18{,}43^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -4154,7 +4154,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = 3",
-      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+      "\\theta = \\tan^{-1}(3) = 71{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -4166,8 +4166,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{-3 - 5}{6 - 2} = -2",
       "\\tan\\alpha = m_{LN} = -2\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63.43^\\circ = 116.57^\\circ",
-      "L\\hat{N}S = \\alpha - \\theta = 116.57^\\circ - 71.57^\\circ = 45^\\circ"
+      "\\alpha = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63{,}43^\\circ = 116{,}57^\\circ",
+      "L\\hat{N}S = \\alpha - \\theta = 116{,}57^\\circ - 71{,}57^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -4253,7 +4253,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+      "\\theta = \\tan^{-1}(3) = 71{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -4263,7 +4263,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\alpha - \\theta = 116.57^\\circ - 71.57^\\circ = 45^\\circ"
+      "L\\hat{N}S = \\alpha - \\theta = 116{,}57^\\circ - 71{,}57^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -4447,7 +4447,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = \\frac{7}{9}",
-      "\\theta = \\tan^{-1}(\\frac{7}{9}) = 37.87^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{7}{9}) = 37{,}87^\\circ"
      ],
      "suffix": "3"
     },
@@ -4459,9 +4459,9 @@
      "memo_steps": [
       "m_{LN} = \\frac{-8 - (-6)}{-1 - (-4)} = - \\frac{2}{3}",
       "\\tan\\alpha = m_{LN} = - \\frac{2}{3}\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{2}{3}) = 180^\\circ - 33.69^\\circ = 146.31^\\circ",
-      "\\alpha - \\theta = 146.31^\\circ - 37.87^\\circ = 108.44^\\circ",
-      "L\\hat{N}S = 180^\\circ - 108.44^\\circ = 71.56^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{2}{3}) = 180^\\circ - 33{,}69^\\circ = 146{,}31^\\circ",
+      "\\alpha - \\theta = 146{,}31^\\circ - 37{,}87^\\circ = 108{,}44^\\circ",
+      "L\\hat{N}S = 180^\\circ - 108{,}44^\\circ = 71{,}56^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -4508,7 +4508,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(71.56^\\circ) = 143.12^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(71{,}56^\\circ) = 143{,}12^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -4547,7 +4547,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{7}{9}) = 37.87^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{7}{9}) = 37{,}87^\\circ"
      ],
      "suffix": "3"
     },
@@ -4557,7 +4557,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = 180^\\circ - 108.44^\\circ = 71.56^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "L\\hat{N}S = 180^\\circ - 108{,}44^\\circ = 71{,}56^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -4597,7 +4597,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(71.56^\\circ) = 143.12^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(71{,}56^\\circ) = 143{,}12^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -4741,7 +4741,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = -2\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63.43^\\circ = 116.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63{,}43^\\circ = 116{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -4753,8 +4753,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{4 - (-8)}{7 - 3} = 3",
       "\\tan\\alpha = m_{LN} = 3",
-      "\\alpha = \\tan^{-1}(3) = 71.57^\\circ",
-      "L\\hat{N}S = \\theta - \\alpha = 116.57^\\circ - 71.57^\\circ = 45^\\circ"
+      "\\alpha = \\tan^{-1}(3) = 71{,}57^\\circ",
+      "L\\hat{N}S = \\theta - \\alpha = 116{,}57^\\circ - 71{,}57^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -4840,7 +4840,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63.43^\\circ = 116.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63{,}43^\\circ = 116{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -4850,7 +4850,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\theta - \\alpha = 116.57^\\circ - 71.57^\\circ = 45^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 116{,}57^\\circ - 71{,}57^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -5034,7 +5034,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = 2",
-      "\\theta = \\tan^{-1}(2) = 63.43^\\circ"
+      "\\theta = \\tan^{-1}(2) = 63{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -5046,8 +5046,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{5 - 6}{6 - 9} = \\frac{1}{3}",
       "\\tan\\alpha = m_{LN} = \\frac{1}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ",
-      "L\\hat{N}S = \\theta - \\alpha = 63.43^\\circ - 18.43^\\circ = 45^\\circ"
+      "\\alpha = \\tan^{-1}(\\frac{1}{3}) = 18{,}43^\\circ",
+      "L\\hat{N}S = \\theta - \\alpha = 63{,}43^\\circ - 18{,}43^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -5133,7 +5133,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(2) = 63.43^\\circ"
+      "\\theta = \\tan^{-1}(2) = 63{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -5143,7 +5143,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\theta - \\alpha = 63.43^\\circ - 18.43^\\circ = 45^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 63{,}43^\\circ - 18{,}43^\\circ = 45^\\circ"
      ],
      "suffix": "4"
     },
@@ -5327,7 +5327,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = - \\frac{5}{3}\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{5}{3}) = 180^\\circ - 59.04^\\circ = 120.96^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{5}{3}) = 180^\\circ - 59{,}04^\\circ = 120{,}96^\\circ"
      ],
      "suffix": "3"
     },
@@ -5340,7 +5340,7 @@
       "m_{LN} = \\frac{2 - 1}{9 - 8} = 1",
       "\\tan\\alpha = m_{LN} = 1",
       "\\alpha = \\tan^{-1}(1) = 45^\\circ",
-      "L\\hat{N}S = \\theta - \\alpha = 120.96^\\circ - 45^\\circ = 75.96^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 120{,}96^\\circ - 45^\\circ = 75{,}96^\\circ"
      ],
      "suffix": "4"
     },
@@ -5387,7 +5387,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(75.96^\\circ) = 151.92^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(75{,}96^\\circ) = 151{,}92^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -5426,7 +5426,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{5}{3}) = 180^\\circ - 59.04^\\circ = 120.96^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{5}{3}) = 180^\\circ - 59{,}04^\\circ = 120{,}96^\\circ"
      ],
      "suffix": "3"
     },
@@ -5436,7 +5436,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\theta - \\alpha = 120.96^\\circ - 45^\\circ = 75.96^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 120{,}96^\\circ - 45^\\circ = 75{,}96^\\circ"
      ],
      "suffix": "4"
     },
@@ -5476,7 +5476,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(75.96^\\circ) = 151.92^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(75{,}96^\\circ) = 151{,}92^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -5620,7 +5620,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = \\frac{4}{7}",
-      "\\theta = \\tan^{-1}(\\frac{4}{7}) = 29.74^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{4}{7}) = 29{,}74^\\circ"
      ],
      "suffix": "3"
     },
@@ -5632,9 +5632,9 @@
      "memo_steps": [
       "m_{LN} = \\frac{-5 - (-1)}{-2 - (-8)} = - \\frac{2}{3}",
       "\\tan\\alpha = m_{LN} = - \\frac{2}{3}\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{2}{3}) = 180^\\circ - 33.69^\\circ = 146.31^\\circ",
-      "\\alpha - \\theta = 146.31^\\circ - 29.74^\\circ = 116.57^\\circ",
-      "L\\hat{N}S = 180^\\circ - 116.57^\\circ = 63.43^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{2}{3}) = 180^\\circ - 33{,}69^\\circ = 146{,}31^\\circ",
+      "\\alpha - \\theta = 146{,}31^\\circ - 29{,}74^\\circ = 116{,}57^\\circ",
+      "L\\hat{N}S = 180^\\circ - 116{,}57^\\circ = 63{,}43^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -5681,7 +5681,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(63.43^\\circ) = 126.86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(63{,}43^\\circ) = 126{,}86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -5720,7 +5720,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{4}{7}) = 29.74^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{4}{7}) = 29{,}74^\\circ"
      ],
      "suffix": "3"
     },
@@ -5730,7 +5730,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = 180^\\circ - 116.57^\\circ = 63.43^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "L\\hat{N}S = 180^\\circ - 116{,}57^\\circ = 63{,}43^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -5770,7 +5770,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(63.43^\\circ) = 126.86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(63{,}43^\\circ) = 126{,}86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -5914,7 +5914,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = \\frac{3}{5}",
-      "\\theta = \\tan^{-1}(\\frac{3}{5}) = 30.96^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{3}{5}) = 30{,}96^\\circ"
      ],
      "suffix": "3"
     },
@@ -5927,7 +5927,7 @@
       "m_{LN} = \\frac{1 - 5}{-5 - (-1)} = 1",
       "\\tan\\alpha = m_{LN} = 1",
       "\\alpha = \\tan^{-1}(1) = 45^\\circ",
-      "L\\hat{N}S = \\alpha - \\theta = 45^\\circ - 30.96^\\circ = 14.04^\\circ"
+      "L\\hat{N}S = \\alpha - \\theta = 45^\\circ - 30{,}96^\\circ = 14{,}04^\\circ"
      ],
      "suffix": "4"
     },
@@ -5974,7 +5974,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(14.04^\\circ) = 28.08^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(14{,}04^\\circ) = 28{,}08^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -6013,7 +6013,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{3}{5}) = 30.96^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{3}{5}) = 30{,}96^\\circ"
      ],
      "suffix": "3"
     },
@@ -6023,7 +6023,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\alpha - \\theta = 45^\\circ - 30.96^\\circ = 14.04^\\circ"
+      "L\\hat{N}S = \\alpha - \\theta = 45^\\circ - 30{,}96^\\circ = 14{,}04^\\circ"
      ],
      "suffix": "4"
     },
@@ -6063,7 +6063,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(14.04^\\circ) = 28.08^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(14{,}04^\\circ) = 28{,}08^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -6207,7 +6207,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = - \\frac{7}{4}\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{7}{4}) = 180^\\circ - 60.26^\\circ = 119.74^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{7}{4}) = 180^\\circ - 60{,}26^\\circ = 119{,}74^\\circ"
      ],
      "suffix": "3"
     },
@@ -6219,8 +6219,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{3 - 9}{-5 - (-1)} = \\frac{3}{2}",
       "\\tan\\alpha = m_{LN} = \\frac{3}{2}",
-      "\\alpha = \\tan^{-1}(\\frac{3}{2}) = 56.31^\\circ",
-      "L\\hat{N}S = \\theta - \\alpha = 119.74^\\circ - 56.31^\\circ = 63.43^\\circ"
+      "\\alpha = \\tan^{-1}(\\frac{3}{2}) = 56{,}31^\\circ",
+      "L\\hat{N}S = \\theta - \\alpha = 119{,}74^\\circ - 56{,}31^\\circ = 63{,}43^\\circ"
      ],
      "suffix": "4"
     },
@@ -6267,7 +6267,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(63.43^\\circ) = 126.86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(63{,}43^\\circ) = 126{,}86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -6306,7 +6306,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{7}{4}) = 180^\\circ - 60.26^\\circ = 119.74^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{7}{4}) = 180^\\circ - 60{,}26^\\circ = 119{,}74^\\circ"
      ],
      "suffix": "3"
     },
@@ -6316,7 +6316,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\theta - \\alpha = 119.74^\\circ - 56.31^\\circ = 63.43^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 119{,}74^\\circ - 56{,}31^\\circ = 63{,}43^\\circ"
      ],
      "suffix": "4"
     },
@@ -6356,7 +6356,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(63.43^\\circ) = 126.86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(63{,}43^\\circ) = 126{,}86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -6500,7 +6500,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = -2\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63.43^\\circ = 116.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63{,}43^\\circ = 116{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -6513,7 +6513,7 @@
       "m_{LN} = \\frac{7 - 4}{-7 - (-4)} = -1",
       "\\tan\\alpha = m_{LN} = -1\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
       "\\alpha = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45^\\circ = 135^\\circ",
-      "L\\hat{N}S = \\alpha - \\theta = 135^\\circ - 116.57^\\circ = 18.43^\\circ"
+      "L\\hat{N}S = \\alpha - \\theta = 135^\\circ - 116{,}57^\\circ = 18{,}43^\\circ"
      ],
      "suffix": "4"
     },
@@ -6560,7 +6560,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(18.43^\\circ) = 36.86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(18{,}43^\\circ) = 36{,}86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -6599,7 +6599,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63.43^\\circ = 116.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63{,}43^\\circ = 116{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -6609,7 +6609,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\alpha - \\theta = 135^\\circ - 116.57^\\circ = 18.43^\\circ"
+      "L\\hat{N}S = \\alpha - \\theta = 135^\\circ - 116{,}57^\\circ = 18{,}43^\\circ"
      ],
      "suffix": "4"
     },
@@ -6649,7 +6649,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(18.43^\\circ) = 36.86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(18{,}43^\\circ) = 36{,}86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -6793,7 +6793,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = - \\frac{1}{2}\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -6806,7 +6806,7 @@
       "m_{LN} = \\frac{8 - 5}{1 - 4} = -1",
       "\\tan\\alpha = m_{LN} = -1\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
       "\\alpha = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45^\\circ = 135^\\circ",
-      "L\\hat{N}S = \\theta - \\alpha = 153.43^\\circ - 135^\\circ = 18.43^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 153{,}43^\\circ - 135^\\circ = 18{,}43^\\circ"
      ],
      "suffix": "4"
     },
@@ -6853,7 +6853,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(18.43^\\circ) = 36.86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(18{,}43^\\circ) = 36{,}86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -6892,7 +6892,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -6902,7 +6902,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\theta - \\alpha = 153.43^\\circ - 135^\\circ = 18.43^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 153{,}43^\\circ - 135^\\circ = 18{,}43^\\circ"
      ],
      "suffix": "4"
     },
@@ -6942,7 +6942,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(18.43^\\circ) = 36.86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(18{,}43^\\circ) = 36{,}86^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -7086,7 +7086,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = - \\frac{7}{9}\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{7}{9}) = 180^\\circ - 37.87^\\circ = 142.13^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{7}{9}) = 180^\\circ - 37{,}87^\\circ = 142{,}13^\\circ"
      ],
      "suffix": "3"
     },
@@ -7098,9 +7098,9 @@
      "memo_steps": [
       "m_{LN} = \\frac{-5 - (-3)}{6 - 9} = \\frac{2}{3}",
       "\\tan\\alpha = m_{LN} = \\frac{2}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{2}{3}) = 33.69^\\circ",
-      "\\theta - \\alpha = 142.13^\\circ - 33.69^\\circ = 108.44^\\circ",
-      "L\\hat{N}S = 180^\\circ - 108.44^\\circ = 71.56^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "\\alpha = \\tan^{-1}(\\frac{2}{3}) = 33{,}69^\\circ",
+      "\\theta - \\alpha = 142{,}13^\\circ - 33{,}69^\\circ = 108{,}44^\\circ",
+      "L\\hat{N}S = 180^\\circ - 108{,}44^\\circ = 71{,}56^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -7147,7 +7147,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(71.56^\\circ) = 143.12^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(71{,}56^\\circ) = 143{,}12^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -7186,7 +7186,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{7}{9}) = 180^\\circ - 37.87^\\circ = 142.13^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{7}{9}) = 180^\\circ - 37{,}87^\\circ = 142{,}13^\\circ"
      ],
      "suffix": "3"
     },
@@ -7196,7 +7196,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = 180^\\circ - 108.44^\\circ = 71.56^\\circ\\quad(\\angle\\text{s on a straight line})"
+      "L\\hat{N}S = 180^\\circ - 108{,}44^\\circ = 71{,}56^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
     },
@@ -7236,7 +7236,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(71.56^\\circ) = 143.12^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(71{,}56^\\circ) = 143{,}12^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -7380,7 +7380,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = \\frac{1}{2}",
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -7392,8 +7392,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{-2 - 1}{5 - (-4)} = - \\frac{1}{3}",
       "\\tan\\alpha = m_{LN} = - \\frac{1}{3}\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18.43^\\circ = 161.57^\\circ",
-      "\\alpha - \\theta = 161.57^\\circ - 26.57^\\circ = 135^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18{,}43^\\circ = 161{,}57^\\circ",
+      "\\alpha - \\theta = 161{,}57^\\circ - 26{,}57^\\circ = 135^\\circ",
       "L\\hat{N}S = 180^\\circ - 135^\\circ = 45^\\circ\\quad(\\angle\\text{s on a straight line})"
      ],
      "suffix": "4"
@@ -7480,7 +7480,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -7674,7 +7674,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = 2",
-      "\\theta = \\tan^{-1}(2) = 63.43^\\circ"
+      "\\theta = \\tan^{-1}(2) = 63{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -7687,7 +7687,7 @@
       "m_{LN} = \\frac{-7 - (-8)}{1 - 2} = -1",
       "\\tan\\alpha = m_{LN} = -1\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
       "\\alpha = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45^\\circ = 135^\\circ",
-      "L\\hat{N}S = \\alpha - \\theta = 135^\\circ - 63.43^\\circ = 71.57^\\circ"
+      "L\\hat{N}S = \\alpha - \\theta = 135^\\circ - 63{,}43^\\circ = 71{,}57^\\circ"
      ],
      "suffix": "4"
     },
@@ -7734,7 +7734,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(71.57^\\circ) = 143.14^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(71{,}57^\\circ) = 143{,}14^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -7773,7 +7773,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(2) = 63.43^\\circ"
+      "\\theta = \\tan^{-1}(2) = 63{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -7783,7 +7783,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\alpha - \\theta = 135^\\circ - 63.43^\\circ = 71.57^\\circ"
+      "L\\hat{N}S = \\alpha - \\theta = 135^\\circ - 63{,}43^\\circ = 71{,}57^\\circ"
      ],
      "suffix": "4"
     },
@@ -7823,7 +7823,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(71.57^\\circ) = 143.14^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(71{,}57^\\circ) = 143{,}14^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -7967,7 +7967,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = - \\frac{1}{3}\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18.43^\\circ = 161.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18{,}43^\\circ = 161{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -7980,7 +7980,7 @@
       "m_{LN} = \\frac{8 - 4}{-7 - (-3)} = -1",
       "\\tan\\alpha = m_{LN} = -1\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
       "\\alpha = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45^\\circ = 135^\\circ",
-      "L\\hat{N}S = \\theta - \\alpha = 161.57^\\circ - 135^\\circ = 26.57^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 161{,}57^\\circ - 135^\\circ = 26{,}57^\\circ"
      ],
      "suffix": "4"
     },
@@ -8027,7 +8027,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(26.57^\\circ) = 53.14^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(26{,}57^\\circ) = 53{,}14^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -8066,7 +8066,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18.43^\\circ = 161.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18{,}43^\\circ = 161{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -8076,7 +8076,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\theta - \\alpha = 161.57^\\circ - 135^\\circ = 26.57^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 161{,}57^\\circ - 135^\\circ = 26{,}57^\\circ"
      ],
      "suffix": "4"
     },
@@ -8116,7 +8116,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(26.57^\\circ) = 53.14^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(26{,}57^\\circ) = 53{,}14^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -8272,8 +8272,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{3 - 5}{3 - 4} = 2",
       "\\tan\\alpha = m_{LN} = 2",
-      "\\alpha = \\tan^{-1}(2) = 63.43^\\circ",
-      "L\\hat{N}S = \\theta - \\alpha = 135^\\circ - 63.43^\\circ = 71.57^\\circ"
+      "\\alpha = \\tan^{-1}(2) = 63{,}43^\\circ",
+      "L\\hat{N}S = \\theta - \\alpha = 135^\\circ - 63{,}43^\\circ = 71{,}57^\\circ"
      ],
      "suffix": "4"
     },
@@ -8320,7 +8320,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(71.57^\\circ) = 143.14^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(71{,}57^\\circ) = 143{,}14^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -8369,7 +8369,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\theta - \\alpha = 135^\\circ - 63.43^\\circ = 71.57^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 135^\\circ - 63{,}43^\\circ = 71{,}57^\\circ"
      ],
      "suffix": "4"
     },
@@ -8409,7 +8409,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(71.57^\\circ) = 143.14^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(71{,}57^\\circ) = 143{,}14^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -8553,7 +8553,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{SN} = - \\frac{10}{11}\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{10}{11}) = 180^\\circ - 42.27^\\circ = 137.73^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{10}{11}) = 180^\\circ - 42{,}27^\\circ = 137{,}73^\\circ"
      ],
      "suffix": "3"
     },
@@ -8565,8 +8565,8 @@
      "memo_steps": [
       "m_{LN} = \\frac{-3 - 9}{0 - (-8)} = - \\frac{3}{2}",
       "\\tan\\alpha = m_{LN} = - \\frac{3}{2}\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56.31^\\circ = 123.69^\\circ",
-      "L\\hat{N}S = \\theta - \\alpha = 137.73^\\circ - 123.69^\\circ = 14.04^\\circ"
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56{,}31^\\circ = 123{,}69^\\circ",
+      "L\\hat{N}S = \\theta - \\alpha = 137{,}73^\\circ - 123{,}69^\\circ = 14{,}04^\\circ"
      ],
      "suffix": "4"
     },
@@ -8613,7 +8613,7 @@
      "marks": 2,
      "memo_steps": [
       "PL = PS = PN\\ (\\text{radii}):\\ L\\hat{P}S \\text{ is the angle at the centre on arc } LS",
-      "L\\hat{P}S = 2L\\hat{N}S = 2(14.04^\\circ) = 28.08^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(14{,}04^\\circ) = 28{,}08^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }
@@ -8652,7 +8652,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{10}{11}) = 180^\\circ - 42.27^\\circ = 137.73^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{10}{11}) = 180^\\circ - 42{,}27^\\circ = 137{,}73^\\circ"
      ],
      "suffix": "3"
     },
@@ -8662,7 +8662,7 @@
      "instruction": "Calculate the size of $L\\hat{N}S$.",
      "marks": 3,
      "memo_steps": [
-      "L\\hat{N}S = \\theta - \\alpha = 137.73^\\circ - 123.69^\\circ = 14.04^\\circ"
+      "L\\hat{N}S = \\theta - \\alpha = 137{,}73^\\circ - 123{,}69^\\circ = 14{,}04^\\circ"
      ],
      "suffix": "4"
     },
@@ -8702,7 +8702,7 @@
      "instruction": "Calculate the size of $L\\hat{P}S$.",
      "marks": 2,
      "memo_steps": [
-      "L\\hat{P}S = 2L\\hat{N}S = 2(14.04^\\circ) = 28.08^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
+      "L\\hat{P}S = 2L\\hat{N}S = 2(14{,}04^\\circ) = 28{,}08^\\circ\\quad(\\angle \\text{ at centre} = 2\\times\\angle\\text{ at circumference})"
      ],
      "suffix": "8"
     }

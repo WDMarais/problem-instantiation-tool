@@ -11,17 +11,13 @@ from __future__ import annotations
 import sympy
 
 from content.steps import lines
+from worksheets.conventions import Conventions
 from worksheets.templates._format import _par, _signed
 
 
 def _coef(m) -> str:
     """A coefficient as LaTeX, a unit one printed bare: '', '-', '\\frac{3}{4}'."""
     return {1: "", -1: "-"}.get(m, sympy.latex(m))
-
-
-def _deg(x) -> str:
-    """An angle in degrees to two decimals, a whole one printed whole: '45', '53.13'."""
-    return f"{round(x, 2):g}"
 
 
 def gradient_memo(name: str, p, q) -> str:
@@ -88,33 +84,39 @@ def midpoint_memo(label: str, p, q) -> str:
     )
 
 
-def inclination_memo(m, m_label: str = "m", angle: str = r"\theta") -> list[str]:
+def inclination_memo(
+    m, m_label: str = "m", angle: str = r"\theta", *, conv: Conventions
+) -> list[str]:
     """tan θ = m, then θ, to two decimals; an obtuse θ (m < 0) as 180° + tan⁻¹ m."""
+    deg = conv.dp2_trim
     m_tex = sympy.latex(m)
     theta = round(lines.inclination(m), 2)
     if m >= 0:
         return [
             rf"\tan{angle} = {m_label} = {m_tex}",
-            rf"{angle} = \tan^{{-1}}({m_tex}) = {_deg(theta)}^\circ",
+            rf"{angle} = \tan^{{-1}}({m_tex}) = {deg(theta)}^\circ",
         ]
     raw = round(theta - 180, 2)
     return [
         rf"\tan{angle} = {m_label} = {m_tex}\quad({m_label}<0 \Rightarrow "
         rf"{angle}\text{{ obtuse}})",
         rf"{angle} = 180^\circ + \tan^{{-1}}({m_tex}) = "
-        rf"180^\circ - {_deg(-raw)}^\circ = {_deg(theta)}^\circ",
+        rf"180^\circ - {deg(-raw)}^\circ = {deg(theta)}^\circ",
     ]
 
 
-def acute_between_memo(label: str, first: tuple, second: tuple) -> str:
+def acute_between_memo(
+    label: str, first: tuple, second: tuple, *, conv: Conventions
+) -> str:
     """label = θ₁ − θ₂ (or 180° − that, when it's obtuse), from two inclinations
     given as ``(symbol, degrees)`` pairs, the larger subtracted from."""
+    deg = conv.dp2_trim
     (s1, t1), (s2, t2) = sorted((first, second), key=lambda st: -st[1])
     angle = round(lines.acute_between(t1, t2), 2)
-    diff = rf"{s1} - {s2} = {_deg(t1)}^\circ - {_deg(t2)}^\circ"
+    diff = rf"{s1} - {s2} = {deg(t1)}^\circ - {deg(t2)}^\circ"
     if t1 - t2 <= 90:
-        return rf"{label} = {diff} = {_deg(angle)}^\circ"
-    return rf"{label} = 180^\circ - ({diff}) = {_deg(angle)}^\circ"
+        return rf"{label} = {diff} = {deg(angle)}^\circ"
+    return rf"{label} = 180^\circ - ({diff}) = {deg(angle)}^\circ"
 
 
 def on_line_memo(label: str, m, c, x) -> str:

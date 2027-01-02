@@ -80,6 +80,12 @@ class Conventions:
         """``num_tex`` to exactly two places, as a memo prints a rounded answer."""
         return self.num_tex(f"{x:.2f}")
 
+    def dp2_trim(self, x: float) -> str:
+        """A number in math to at most two places, a whole one printed whole:
+        ``45``, ``53{,}13`` (NSC). How a memo prints an angle worked out from a
+        gradient; the degree sign is the caller's."""
+        return self.num_tex(f"{round(float(x), 2):.2f}".rstrip("0").rstrip("."))
+
     def ineq(self, s: sympy.Set, var: str = "x") -> str:
         """A solution set as the memo writes it: ``-2 < x < 4``, ``x < -2 or
         x > 4``; ``var`` names the variable."""

@@ -49,7 +49,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = -2\\quad(m_{QR}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63.43^\\circ = 116.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63{,}43^\\circ = 116{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -141,7 +141,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63.43^\\circ = 116.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63{,}43^\\circ = 116{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -334,7 +334,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = -2\\quad(m_{QR}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63.43^\\circ = 116.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63{,}43^\\circ = 116{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -426,7 +426,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63.43^\\circ = 116.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63{,}43^\\circ = 116{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -619,7 +619,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = 2",
-      "\\theta = \\tan^{-1}(2) = 63.43^\\circ"
+      "\\theta = \\tan^{-1}(2) = 63{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -711,7 +711,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(2) = 63.43^\\circ"
+      "\\theta = \\tan^{-1}(2) = 63{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -904,7 +904,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = 2",
-      "\\theta = \\tan^{-1}(2) = 63.43^\\circ"
+      "\\theta = \\tan^{-1}(2) = 63{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -996,7 +996,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(2) = 63.43^\\circ"
+      "\\theta = \\tan^{-1}(2) = 63{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -1189,7 +1189,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = \\frac{1}{2}",
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -1281,7 +1281,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -1759,7 +1759,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = 3",
-      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+      "\\theta = \\tan^{-1}(3) = 71{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -1851,7 +1851,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+      "\\theta = \\tan^{-1}(3) = 71{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -2044,7 +2044,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = - \\frac{1}{2}\\quad(m_{QR}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -2136,7 +2136,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -2899,7 +2899,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = \\frac{1}{2}",
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -2991,7 +2991,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -3184,7 +3184,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = - \\frac{1}{2}\\quad(m_{QR}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -3276,7 +3276,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -3469,7 +3469,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = 3",
-      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+      "\\theta = \\tan^{-1}(3) = 71{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -3561,7 +3561,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+      "\\theta = \\tan^{-1}(3) = 71{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -4039,7 +4039,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = \\frac{1}{2}",
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -4131,7 +4131,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -4324,7 +4324,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = \\frac{1}{2}",
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -4416,7 +4416,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -4894,7 +4894,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = \\frac{1}{2}",
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -4986,7 +4986,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -5464,7 +5464,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = - \\frac{1}{2}\\quad(m_{QR}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -5556,7 +5556,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -5749,7 +5749,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = \\frac{1}{2}",
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -5841,7 +5841,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -6034,7 +6034,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = - \\frac{1}{3}\\quad(m_{QR}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18.43^\\circ = 161.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18{,}43^\\circ = 161{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -6126,7 +6126,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18.43^\\circ = 161.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18{,}43^\\circ = 161{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -6604,7 +6604,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = \\frac{1}{3}",
-      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -6696,7 +6696,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -6889,7 +6889,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = - \\frac{3}{2}\\quad(m_{QR}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56.31^\\circ = 123.69^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56{,}31^\\circ = 123{,}69^\\circ"
      ],
      "suffix": "3"
     },
@@ -6981,7 +6981,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56.31^\\circ = 123.69^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56{,}31^\\circ = 123{,}69^\\circ"
      ],
      "suffix": "3"
     },
@@ -7174,7 +7174,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = - \\frac{3}{2}\\quad(m_{QR}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56.31^\\circ = 123.69^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56{,}31^\\circ = 123{,}69^\\circ"
      ],
      "suffix": "3"
     },
@@ -7266,7 +7266,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56.31^\\circ = 123.69^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56{,}31^\\circ = 123{,}69^\\circ"
      ],
      "suffix": "3"
     },
@@ -7459,7 +7459,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = \\frac{1}{3}",
-      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -7551,7 +7551,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -7744,7 +7744,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = - \\frac{1}{3}\\quad(m_{QR}<0 \\Rightarrow \\theta\\text{ obtuse})",
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18.43^\\circ = 161.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18{,}43^\\circ = 161{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -7836,7 +7836,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18.43^\\circ = 161.57^\\circ"
+      "\\theta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18{,}43^\\circ = 161{,}57^\\circ"
      ],
      "suffix": "3"
     },
@@ -8029,7 +8029,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = \\frac{1}{3}",
-      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -8121,7 +8121,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -8314,7 +8314,7 @@
      "marks": 2,
      "memo_steps": [
       "\\tan\\theta = m_{QR} = \\frac{1}{3}",
-      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18{,}43^\\circ"
      ],
      "suffix": "3"
     },
@@ -8406,7 +8406,7 @@
      "instruction": "Calculate the size of $\\theta$.",
      "marks": 2,
      "memo_steps": [
-      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ"
+      "\\theta = \\tan^{-1}(\\frac{1}{3}) = 18{,}43^\\circ"
      ],
      "suffix": "3"
     },

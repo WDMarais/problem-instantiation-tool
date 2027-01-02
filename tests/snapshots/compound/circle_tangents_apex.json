@@ -113,11 +113,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{5}{12}",
-      "\\alpha = \\tan^{-1}(\\frac{5}{12}) = 22.62^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{5}{12}) = 22{,}62^\\circ",
       "m_{AC} = \\frac{0 - (-25/12)}{6 - 11} = - \\frac{5}{12}",
       "\\tan\\beta = m_{AC} = - \\frac{5}{12}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{5}{12}) = 180^\\circ - 22.62^\\circ = 157.38^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 157.38^\\circ - 22.62^\\circ = 134.76^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{5}{12}) = 180^\\circ - 22{,}62^\\circ = 157{,}38^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 157{,}38^\\circ - 22{,}62^\\circ = 134{,}76^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -206,7 +206,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 157.38^\\circ - 22.62^\\circ = 134.76^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 157{,}38^\\circ - 22{,}62^\\circ = 134{,}76^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -431,11 +431,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-16/3)}{12 - 16} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -524,7 +524,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -749,11 +749,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{5}{12}",
-      "\\alpha = \\tan^{-1}(\\frac{5}{12}) = 22.62^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{5}{12}) = 22{,}62^\\circ",
       "m_{AC} = \\frac{0 - (-25/12)}{-23 - (-18)} = - \\frac{5}{12}",
       "\\tan\\beta = m_{AC} = - \\frac{5}{12}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{5}{12}) = 180^\\circ - 22.62^\\circ = 157.38^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 157.38^\\circ - 22.62^\\circ = 134.76^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{5}{12}) = 180^\\circ - 22{,}62^\\circ = 157{,}38^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 157{,}38^\\circ - 22{,}62^\\circ = 134{,}76^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -842,7 +842,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 157.38^\\circ - 22.62^\\circ = 134.76^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 157{,}38^\\circ - 22{,}62^\\circ = 134{,}76^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -1067,11 +1067,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-32/3)}{7 - 15} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -1160,7 +1160,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -1385,11 +1385,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-32/3)}{-28 - (-20)} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -1478,7 +1478,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -1703,11 +1703,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-16/3)}{-20 - (-16)} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -1796,7 +1796,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -2021,11 +2021,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{3}{4}",
-      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36.87^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36{,}87^\\circ",
       "m_{AC} = \\frac{0 - (-9/4)}{16 - 19} = - \\frac{3}{4}",
       "\\tan\\beta = m_{AC} = - \\frac{3}{4}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36.87^\\circ = 143.13^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36{,}87^\\circ = 143{,}13^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -2114,7 +2114,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -2339,11 +2339,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-16/3)}{-24 - (-20)} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -2432,7 +2432,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -2657,11 +2657,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{3}{4}",
-      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36.87^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36{,}87^\\circ",
       "m_{AC} = \\frac{0 - (-9/2)}{4 - 10} = - \\frac{3}{4}",
       "\\tan\\beta = m_{AC} = - \\frac{3}{4}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36.87^\\circ = 143.13^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36{,}87^\\circ = 143{,}13^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -2750,7 +2750,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -2975,11 +2975,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{3}{4}",
-      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36.87^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36{,}87^\\circ",
       "m_{AC} = \\frac{0 - (-9/2)}{6 - 12} = - \\frac{3}{4}",
       "\\tan\\beta = m_{AC} = - \\frac{3}{4}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36.87^\\circ = 143.13^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36{,}87^\\circ = 143{,}13^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -3068,7 +3068,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -3293,11 +3293,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-16/3)}{-17 - (-13)} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -3386,7 +3386,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -3611,11 +3611,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{12}{5}",
-      "\\alpha = \\tan^{-1}(\\frac{12}{5}) = 67.38^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{12}{5}) = 67{,}38^\\circ",
       "m_{AC} = \\frac{0 - (-144/5)}{-30 - (-18)} = - \\frac{12}{5}",
       "\\tan\\beta = m_{AC} = - \\frac{12}{5}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{12}{5}) = 180^\\circ - 67.38^\\circ = 112.62^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 112.62^\\circ - 67.38^\\circ = 45.24^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{12}{5}) = 180^\\circ - 67{,}38^\\circ = 112{,}62^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 112{,}62^\\circ - 67{,}38^\\circ = 45{,}24^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -3704,7 +3704,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 112.62^\\circ - 67.38^\\circ = 45.24^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 112{,}62^\\circ - 67{,}38^\\circ = 45{,}24^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -3929,11 +3929,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{3}{4}",
-      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36.87^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36{,}87^\\circ",
       "m_{AC} = \\frac{0 - (-9/4)}{-18 - (-15)} = - \\frac{3}{4}",
       "\\tan\\beta = m_{AC} = - \\frac{3}{4}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36.87^\\circ = 143.13^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36{,}87^\\circ = 143{,}13^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -4022,7 +4022,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -4247,11 +4247,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{3}{4}",
-      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36.87^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36{,}87^\\circ",
       "m_{AC} = \\frac{0 - (-9/2)}{10 - 16} = - \\frac{3}{4}",
       "\\tan\\beta = m_{AC} = - \\frac{3}{4}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36.87^\\circ = 143.13^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36{,}87^\\circ = 143{,}13^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -4340,7 +4340,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -4565,11 +4565,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-16/3)}{2 - 6} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -4658,7 +4658,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -4883,11 +4883,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-16/3)}{-9 - (-5)} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -4976,7 +4976,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -5201,11 +5201,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{3}{4}",
-      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36.87^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36{,}87^\\circ",
       "m_{AC} = \\frac{0 - (-9/2)}{-21 - (-15)} = - \\frac{3}{4}",
       "\\tan\\beta = m_{AC} = - \\frac{3}{4}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36.87^\\circ = 143.13^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36{,}87^\\circ = 143{,}13^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -5294,7 +5294,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -5519,11 +5519,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-16/3)}{-12 - (-8)} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -5612,7 +5612,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -5837,11 +5837,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-32/3)}{-28 - (-20)} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -5930,7 +5930,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -6155,11 +6155,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-32/3)}{-26 - (-18)} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -6248,7 +6248,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -6473,11 +6473,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-16/3)}{-20 - (-16)} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -6566,7 +6566,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -6791,11 +6791,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{3}{4}",
-      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36.87^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36{,}87^\\circ",
       "m_{AC} = \\frac{0 - (-9/4)}{-15 - (-12)} = - \\frac{3}{4}",
       "\\tan\\beta = m_{AC} = - \\frac{3}{4}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36.87^\\circ = 143.13^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36{,}87^\\circ = 143{,}13^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -6884,7 +6884,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -7109,11 +7109,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{3}{4}",
-      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36.87^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36{,}87^\\circ",
       "m_{AC} = \\frac{0 - (-9/4)}{9 - 12} = - \\frac{3}{4}",
       "\\tan\\beta = m_{AC} = - \\frac{3}{4}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36.87^\\circ = 143.13^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36{,}87^\\circ = 143{,}13^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -7202,7 +7202,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -7427,11 +7427,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-16/3)}{13 - 17} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -7520,7 +7520,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -7745,11 +7745,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-32/3)}{-19 - (-11)} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -7838,7 +7838,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -8063,11 +8063,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-32/3)}{6 - 14} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -8156,7 +8156,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -8381,11 +8381,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{3}{4}",
-      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36.87^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36{,}87^\\circ",
       "m_{AC} = \\frac{0 - (-9/4)}{-23 - (-20)} = - \\frac{3}{4}",
       "\\tan\\beta = m_{AC} = - \\frac{3}{4}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36.87^\\circ = 143.13^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36{,}87^\\circ = 143{,}13^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -8474,7 +8474,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -8699,11 +8699,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{3}{4}",
-      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36.87^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{3}{4}) = 36{,}87^\\circ",
       "m_{AC} = \\frac{0 - (-9/4)}{11 - 14} = - \\frac{3}{4}",
       "\\tan\\beta = m_{AC} = - \\frac{3}{4}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36.87^\\circ = 143.13^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36{,}87^\\circ = 143{,}13^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -8792,7 +8792,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 143.13^\\circ - 36.87^\\circ = 106.26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 143{,}13^\\circ - 36{,}87^\\circ = 106{,}26^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -9017,11 +9017,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-16/3)}{-22 - (-18)} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -9110,7 +9110,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -9335,11 +9335,11 @@
      "memo_steps": [
       "\\alpha, \\beta: \\text{the inclinations of } BC \\text{ and } AC",
       "\\tan\\alpha = m_{BC} = \\frac{4}{3}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53.13^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{3}) = 53{,}13^\\circ",
       "m_{AC} = \\frac{0 - (-32/3)}{11 - 19} = - \\frac{4}{3}",
       "\\tan\\beta = m_{AC} = - \\frac{4}{3}\\quad(m_{AC}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53.13^\\circ = 126.87^\\circ",
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{4}{3}) = 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ",
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }
@@ -9428,7 +9428,7 @@
      "instruction": "Calculate the size of $A\\hat{C}B$.",
      "marks": 4,
      "memo_steps": [
-      "A\\hat{C}B = \\beta - \\alpha = 126.87^\\circ - 53.13^\\circ = 73.74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
+      "A\\hat{C}B = \\beta - \\alpha = 126{,}87^\\circ - 53{,}13^\\circ = 73{,}74^\\circ\\quad(\\text{ext. } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "8"
     }

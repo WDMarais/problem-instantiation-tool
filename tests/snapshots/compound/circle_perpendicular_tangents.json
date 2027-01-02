@@ -77,11 +77,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-1 - 1}{-4 - 4} = \\frac{1}{4}",
       "\\tan\\alpha = m_{PL} = \\frac{1}{4}",
-      "\\alpha = \\tan^{-1}(\\frac{1}{4}) = 14.04^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{1}{4}) = 14{,}04^\\circ",
       "m_{RL} = \\frac{4 - 1}{-1 - 4} = - \\frac{3}{5}",
       "\\tan\\beta = m_{RL} = - \\frac{3}{5}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{5}) = 180^\\circ - 30.96^\\circ = 149.04^\\circ",
-      "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 149.04^\\circ - 14.04^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{5}) = 180^\\circ - 30{,}96^\\circ = 149{,}04^\\circ",
+      "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 149{,}04^\\circ - 14{,}04^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -152,7 +152,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 149.04^\\circ - 14.04^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 149{,}04^\\circ - 14{,}04^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -346,11 +346,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-1 - 11}{2 - (-6)} = - \\frac{3}{2}",
       "\\tan\\alpha = m_{PL} = - \\frac{3}{2}\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56.31^\\circ = 123.69^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56{,}31^\\circ = 123{,}69^\\circ",
       "m_{RL} = \\frac{1 - 11}{-8 - (-6)} = 5",
       "\\tan\\beta = m_{RL} = 5",
-      "\\beta = \\tan^{-1}(5) = 78.69^\\circ",
-      "\\hat{L} = \\alpha - \\beta = 123.69^\\circ - 78.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(5) = 78{,}69^\\circ",
+      "\\hat{L} = \\alpha - \\beta = 123{,}69^\\circ - 78{,}69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -421,7 +421,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\alpha - \\beta = 123.69^\\circ - 78.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\alpha - \\beta = 123{,}69^\\circ - 78{,}69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -615,11 +615,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{9 - (-3)}{-1 - 7} = - \\frac{3}{2}",
       "\\tan\\alpha = m_{PL} = - \\frac{3}{2}\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56.31^\\circ = 123.69^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56{,}31^\\circ = 123{,}69^\\circ",
       "m_{RL} = \\frac{-1 - (-3)}{-3 - 7} = - \\frac{1}{5}",
       "\\tan\\beta = m_{RL} = - \\frac{1}{5}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{1}{5}) = 180^\\circ - 11.31^\\circ = 168.69^\\circ",
-      "\\hat{L} = \\beta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{1}{5}) = 180^\\circ - 11{,}31^\\circ = 168{,}69^\\circ",
+      "\\hat{L} = \\beta - \\alpha = 168{,}69^\\circ - 123{,}69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -690,7 +690,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\beta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\beta - \\alpha = 168{,}69^\\circ - 123{,}69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -884,11 +884,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-4 - (-2)}{4 - (-4)} = - \\frac{1}{4}",
       "\\tan\\alpha = m_{PL} = - \\frac{1}{4}\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{4}) = 180^\\circ - 14.04^\\circ = 165.96^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{4}) = 180^\\circ - 14{,}04^\\circ = 165{,}96^\\circ",
       "m_{RL} = \\frac{-7 - (-2)}{-1 - (-4)} = - \\frac{5}{3}",
       "\\tan\\beta = m_{RL} = - \\frac{5}{3}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{5}{3}) = 180^\\circ - 59.04^\\circ = 120.96^\\circ",
-      "\\hat{L} = \\alpha - \\beta = 165.96^\\circ - 120.96^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{5}{3}) = 180^\\circ - 59{,}04^\\circ = 120{,}96^\\circ",
+      "\\hat{L} = \\alpha - \\beta = 165{,}96^\\circ - 120{,}96^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -959,7 +959,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\alpha - \\beta = 165.96^\\circ - 120.96^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\alpha - \\beta = 165{,}96^\\circ - 120{,}96^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -1153,11 +1153,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-10 - 2}{-3 - 5} = \\frac{3}{2}",
       "\\tan\\alpha = m_{PL} = \\frac{3}{2}",
-      "\\alpha = \\tan^{-1}(\\frac{3}{2}) = 56.31^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{3}{2}) = 56{,}31^\\circ",
       "m_{RL} = \\frac{-8 - 2}{7 - 5} = -5",
       "\\tan\\beta = m_{RL} = -5\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(-5) = 180^\\circ - 78.69^\\circ = 101.31^\\circ",
-      "\\hat{L} = \\beta - \\alpha = 101.31^\\circ - 56.31^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(-5) = 180^\\circ - 78{,}69^\\circ = 101{,}31^\\circ",
+      "\\hat{L} = \\beta - \\alpha = 101{,}31^\\circ - 56{,}31^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -1228,7 +1228,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\beta - \\alpha = 101.31^\\circ - 56.31^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\beta - \\alpha = 101{,}31^\\circ - 56{,}31^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -1422,11 +1422,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-1 - (-5)}{-2 - 0} = -2",
       "\\tan\\alpha = m_{PL} = -2\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63.43^\\circ = 116.57^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(-2) = 180^\\circ - 63{,}43^\\circ = 116{,}57^\\circ",
       "m_{RL} = \\frac{-2 - (-5)}{1 - 0} = 3",
       "\\tan\\beta = m_{RL} = 3",
-      "\\beta = \\tan^{-1}(3) = 71.57^\\circ",
-      "\\hat{L} = \\alpha - \\beta = 116.57^\\circ - 71.57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(3) = 71{,}57^\\circ",
+      "\\hat{L} = \\alpha - \\beta = 116{,}57^\\circ - 71{,}57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -1497,7 +1497,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\alpha - \\beta = 116.57^\\circ - 71.57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\alpha - \\beta = 116{,}57^\\circ - 71{,}57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -1691,11 +1691,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{3 - 9}{-1 - (-3)} = -3",
       "\\tan\\alpha = m_{PL} = -3\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71{,}57^\\circ = 108{,}43^\\circ",
       "m_{RL} = \\frac{5 - 9}{-5 - (-3)} = 2",
       "\\tan\\beta = m_{RL} = 2",
-      "\\beta = \\tan^{-1}(2) = 63.43^\\circ",
-      "\\hat{L} = \\alpha - \\beta = 108.43^\\circ - 63.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(2) = 63{,}43^\\circ",
+      "\\hat{L} = \\alpha - \\beta = 108{,}43^\\circ - 63{,}43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -1766,7 +1766,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\alpha - \\beta = 108.43^\\circ - 63.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\alpha - \\beta = 108{,}43^\\circ - 63{,}43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -1960,11 +1960,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{1 - (-9)}{1 - (-3)} = \\frac{5}{2}",
       "\\tan\\alpha = m_{PL} = \\frac{5}{2}",
-      "\\alpha = \\tan^{-1}(\\frac{5}{2}) = 68.2^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{5}{2}) = 68{,}2^\\circ",
       "m_{RL} = \\frac{-2 - (-9)}{-6 - (-3)} = - \\frac{7}{3}",
       "\\tan\\beta = m_{RL} = - \\frac{7}{3}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{7}{3}) = 180^\\circ - 66.8^\\circ = 113.2^\\circ",
-      "\\hat{L} = \\beta - \\alpha = 113.2^\\circ - 68.2^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{7}{3}) = 180^\\circ - 66{,}8^\\circ = 113{,}2^\\circ",
+      "\\hat{L} = \\beta - \\alpha = 113{,}2^\\circ - 68{,}2^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -2035,7 +2035,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\beta - \\alpha = 113.2^\\circ - 68.2^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\beta - \\alpha = 113{,}2^\\circ - 68{,}2^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -2229,11 +2229,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-7 - 5}{4 - 6} = 6",
       "\\tan\\alpha = m_{PL} = 6",
-      "\\alpha = \\tan^{-1}(6) = 80.54^\\circ",
+      "\\alpha = \\tan^{-1}(6) = 80{,}54^\\circ",
       "m_{RL} = \\frac{-2 - 5}{11 - 6} = - \\frac{7}{5}",
       "\\tan\\beta = m_{RL} = - \\frac{7}{5}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{7}{5}) = 180^\\circ - 54.46^\\circ = 125.54^\\circ",
-      "\\hat{L} = \\beta - \\alpha = 125.54^\\circ - 80.54^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{7}{5}) = 180^\\circ - 54{,}46^\\circ = 125{,}54^\\circ",
+      "\\hat{L} = \\beta - \\alpha = 125{,}54^\\circ - 80{,}54^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -2304,7 +2304,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\beta - \\alpha = 125.54^\\circ - 80.54^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\beta - \\alpha = 125{,}54^\\circ - 80{,}54^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -2498,11 +2498,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{3 - 1}{-6 - 6} = - \\frac{1}{6}",
       "\\tan\\alpha = m_{PL} = - \\frac{1}{6}\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{6}) = 180^\\circ - 9.46^\\circ = 170.54^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{6}) = 180^\\circ - 9{,}46^\\circ = 170{,}54^\\circ",
       "m_{RL} = \\frac{-4 - 1}{-1 - 6} = \\frac{5}{7}",
       "\\tan\\beta = m_{RL} = \\frac{5}{7}",
-      "\\beta = \\tan^{-1}(\\frac{5}{7}) = 35.54^\\circ",
-      "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 170.54^\\circ - 35.54^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(\\frac{5}{7}) = 35{,}54^\\circ",
+      "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 170{,}54^\\circ - 35{,}54^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -2573,7 +2573,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 170.54^\\circ - 35.54^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 170{,}54^\\circ - 35{,}54^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -2767,11 +2767,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-7 - 5}{0 - (-4)} = -3",
       "\\tan\\alpha = m_{PL} = -3\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71{,}57^\\circ = 108{,}43^\\circ",
       "m_{RL} = \\frac{-3 - 5}{-8 - (-4)} = 2",
       "\\tan\\beta = m_{RL} = 2",
-      "\\beta = \\tan^{-1}(2) = 63.43^\\circ",
-      "\\hat{L} = \\alpha - \\beta = 108.43^\\circ - 63.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(2) = 63{,}43^\\circ",
+      "\\hat{L} = \\alpha - \\beta = 108{,}43^\\circ - 63{,}43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -2842,7 +2842,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\alpha - \\beta = 108.43^\\circ - 63.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\alpha - \\beta = 108{,}43^\\circ - 63{,}43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -3036,11 +3036,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{6 - (-4)}{8 - (-4)} = \\frac{5}{6}",
       "\\tan\\alpha = m_{PL} = \\frac{5}{6}",
-      "\\alpha = \\tan^{-1}(\\frac{5}{6}) = 39.81^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{5}{6}) = 39{,}81^\\circ",
       "m_{RL} = \\frac{7 - (-4)}{-3 - (-4)} = 11",
       "\\tan\\beta = m_{RL} = 11",
-      "\\beta = \\tan^{-1}(11) = 84.81^\\circ",
-      "\\hat{L} = \\beta - \\alpha = 84.81^\\circ - 39.81^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(11) = 84{,}81^\\circ",
+      "\\hat{L} = \\beta - \\alpha = 84{,}81^\\circ - 39{,}81^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -3111,7 +3111,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\beta - \\alpha = 84.81^\\circ - 39.81^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\beta - \\alpha = 84{,}81^\\circ - 39{,}81^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -3305,11 +3305,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-9 - 1}{-8 - 0} = \\frac{5}{4}",
       "\\tan\\alpha = m_{PL} = \\frac{5}{4}",
-      "\\alpha = \\tan^{-1}(\\frac{5}{4}) = 51.34^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{5}{4}) = 51{,}34^\\circ",
       "m_{RL} = \\frac{0 - 1}{-9 - 0} = \\frac{1}{9}",
       "\\tan\\beta = m_{RL} = \\frac{1}{9}",
-      "\\beta = \\tan^{-1}(\\frac{1}{9}) = 6.34^\\circ",
-      "\\hat{L} = \\alpha - \\beta = 51.34^\\circ - 6.34^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(\\frac{1}{9}) = 6{,}34^\\circ",
+      "\\hat{L} = \\alpha - \\beta = 51{,}34^\\circ - 6{,}34^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -3380,7 +3380,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\alpha - \\beta = 51.34^\\circ - 6.34^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\alpha - \\beta = 51{,}34^\\circ - 6{,}34^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -3574,11 +3574,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{5 - (-3)}{-3 - (-1)} = -4",
       "\\tan\\alpha = m_{PL} = -4\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(-4) = 180^\\circ - 75.96^\\circ = 104.04^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(-4) = 180^\\circ - 75{,}96^\\circ = 104{,}04^\\circ",
       "m_{RL} = \\frac{0 - (-3)}{-6 - (-1)} = - \\frac{3}{5}",
       "\\tan\\beta = m_{RL} = - \\frac{3}{5}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{5}) = 180^\\circ - 30.96^\\circ = 149.04^\\circ",
-      "\\hat{L} = \\beta - \\alpha = 149.04^\\circ - 104.04^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{5}) = 180^\\circ - 30{,}96^\\circ = 149{,}04^\\circ",
+      "\\hat{L} = \\beta - \\alpha = 149{,}04^\\circ - 104{,}04^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -3649,7 +3649,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\beta - \\alpha = 149.04^\\circ - 104.04^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\beta - \\alpha = 149{,}04^\\circ - 104{,}04^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -3843,11 +3843,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-7 - 5}{0 - 4} = 3",
       "\\tan\\alpha = m_{PL} = 3",
-      "\\alpha = \\tan^{-1}(3) = 71.57^\\circ",
+      "\\alpha = \\tan^{-1}(3) = 71{,}57^\\circ",
       "m_{RL} = \\frac{1 - 5}{-4 - 4} = \\frac{1}{2}",
       "\\tan\\beta = m_{RL} = \\frac{1}{2}",
-      "\\beta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ",
-      "\\hat{L} = \\alpha - \\beta = 71.57^\\circ - 26.57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ",
+      "\\hat{L} = \\alpha - \\beta = 71{,}57^\\circ - 26{,}57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -3918,7 +3918,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\alpha - \\beta = 71.57^\\circ - 26.57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\alpha - \\beta = 71{,}57^\\circ - 26{,}57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -4112,11 +4112,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{6 - (-6)}{2 - 6} = -3",
       "\\tan\\alpha = m_{PL} = -3\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71{,}57^\\circ = 108{,}43^\\circ",
       "m_{RL} = \\frac{-2 - (-6)}{-2 - 6} = - \\frac{1}{2}",
       "\\tan\\beta = m_{RL} = - \\frac{1}{2}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ",
-      "\\hat{L} = \\beta - \\alpha = 153.43^\\circ - 108.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ",
+      "\\hat{L} = \\beta - \\alpha = 153{,}43^\\circ - 108{,}43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -4187,7 +4187,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\beta - \\alpha = 153.43^\\circ - 108.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\beta - \\alpha = 153{,}43^\\circ - 108{,}43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -4381,11 +4381,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{3 - 1}{-2 - 2} = - \\frac{1}{2}",
       "\\tan\\alpha = m_{PL} = - \\frac{1}{2}\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ",
       "m_{RL} = \\frac{0 - 1}{-1 - 2} = \\frac{1}{3}",
       "\\tan\\beta = m_{RL} = \\frac{1}{3}",
-      "\\beta = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ",
-      "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 153.43^\\circ - 18.43^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(\\frac{1}{3}) = 18{,}43^\\circ",
+      "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 153{,}43^\\circ - 18{,}43^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -4456,7 +4456,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 153.43^\\circ - 18.43^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 153{,}43^\\circ - 18{,}43^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -4650,11 +4650,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{9 - (-3)}{-3 - (-7)} = 3",
       "\\tan\\alpha = m_{PL} = 3",
-      "\\alpha = \\tan^{-1}(3) = 71.57^\\circ",
+      "\\alpha = \\tan^{-1}(3) = 71{,}57^\\circ",
       "m_{RL} = \\frac{1 - (-3)}{1 - (-7)} = \\frac{1}{2}",
       "\\tan\\beta = m_{RL} = \\frac{1}{2}",
-      "\\beta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ",
-      "\\hat{L} = \\alpha - \\beta = 71.57^\\circ - 26.57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ",
+      "\\hat{L} = \\alpha - \\beta = 71{,}57^\\circ - 26{,}57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -4725,7 +4725,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\alpha - \\beta = 71.57^\\circ - 26.57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\alpha - \\beta = 71{,}57^\\circ - 26{,}57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -4919,11 +4919,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-2 - 2}{3 - (-5)} = - \\frac{1}{2}",
       "\\tan\\alpha = m_{PL} = - \\frac{1}{2}\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ",
       "m_{RL} = \\frac{-4 - 2}{-3 - (-5)} = -3",
       "\\tan\\beta = m_{RL} = -3\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ",
-      "\\hat{L} = \\alpha - \\beta = 153.43^\\circ - 108.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71{,}57^\\circ = 108{,}43^\\circ",
+      "\\hat{L} = \\alpha - \\beta = 153{,}43^\\circ - 108{,}43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -4994,7 +4994,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\alpha - \\beta = 153.43^\\circ - 108.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\alpha - \\beta = 153{,}43^\\circ - 108{,}43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -5188,11 +5188,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{6 - (-2)}{3 - 1} = 4",
       "\\tan\\alpha = m_{PL} = 4",
-      "\\alpha = \\tan^{-1}(4) = 75.96^\\circ",
+      "\\alpha = \\tan^{-1}(4) = 75{,}96^\\circ",
       "m_{RL} = \\frac{3 - (-2)}{-2 - 1} = - \\frac{5}{3}",
       "\\tan\\beta = m_{RL} = - \\frac{5}{3}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{5}{3}) = 180^\\circ - 59.04^\\circ = 120.96^\\circ",
-      "\\hat{L} = \\beta - \\alpha = 120.96^\\circ - 75.96^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{5}{3}) = 180^\\circ - 59{,}04^\\circ = 120{,}96^\\circ",
+      "\\hat{L} = \\beta - \\alpha = 120{,}96^\\circ - 75{,}96^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -5263,7 +5263,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\beta - \\alpha = 120.96^\\circ - 75.96^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\beta - \\alpha = 120{,}96^\\circ - 75{,}96^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -5457,11 +5457,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-3 - 7}{0 - 2} = 5",
       "\\tan\\alpha = m_{PL} = 5",
-      "\\alpha = \\tan^{-1}(5) = 78.69^\\circ",
+      "\\alpha = \\tan^{-1}(5) = 78{,}69^\\circ",
       "m_{RL} = \\frac{3 - 7}{-4 - 2} = \\frac{2}{3}",
       "\\tan\\beta = m_{RL} = \\frac{2}{3}",
-      "\\beta = \\tan^{-1}(\\frac{2}{3}) = 33.69^\\circ",
-      "\\hat{L} = \\alpha - \\beta = 78.69^\\circ - 33.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(\\frac{2}{3}) = 33{,}69^\\circ",
+      "\\hat{L} = \\alpha - \\beta = 78{,}69^\\circ - 33{,}69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -5532,7 +5532,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\alpha - \\beta = 78.69^\\circ - 33.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\alpha - \\beta = 78{,}69^\\circ - 33{,}69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -5726,11 +5726,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{11 - 1}{-1 - (-3)} = 5",
       "\\tan\\alpha = m_{PL} = 5",
-      "\\alpha = \\tan^{-1}(5) = 78.69^\\circ",
+      "\\alpha = \\tan^{-1}(5) = 78{,}69^\\circ",
       "m_{RL} = \\frac{7 - 1}{-7 - (-3)} = - \\frac{3}{2}",
       "\\tan\\beta = m_{RL} = - \\frac{3}{2}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56.31^\\circ = 123.69^\\circ",
-      "\\hat{L} = \\beta - \\alpha = 123.69^\\circ - 78.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56{,}31^\\circ = 123{,}69^\\circ",
+      "\\hat{L} = \\beta - \\alpha = 123{,}69^\\circ - 78{,}69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -5801,7 +5801,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\beta - \\alpha = 123.69^\\circ - 78.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\beta - \\alpha = 123{,}69^\\circ - 78{,}69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -5995,11 +5995,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{4 - 8}{5 - (-3)} = - \\frac{1}{2}",
       "\\tan\\alpha = m_{PL} = - \\frac{1}{2}\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26{,}57^\\circ = 153{,}43^\\circ",
       "m_{RL} = \\frac{2 - 8}{-1 - (-3)} = -3",
       "\\tan\\beta = m_{RL} = -3\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ",
-      "\\hat{L} = \\alpha - \\beta = 153.43^\\circ - 108.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71{,}57^\\circ = 108{,}43^\\circ",
+      "\\hat{L} = \\alpha - \\beta = 153{,}43^\\circ - 108{,}43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -6070,7 +6070,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\alpha - \\beta = 153.43^\\circ - 108.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\alpha - \\beta = 153{,}43^\\circ - 108{,}43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -6264,11 +6264,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-7 - (-1)}{4 - 0} = - \\frac{3}{2}",
       "\\tan\\alpha = m_{PL} = - \\frac{3}{2}\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56.31^\\circ = 123.69^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56{,}31^\\circ = 123{,}69^\\circ",
       "m_{RL} = \\frac{-2 - (-1)}{5 - 0} = - \\frac{1}{5}",
       "\\tan\\beta = m_{RL} = - \\frac{1}{5}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{1}{5}) = 180^\\circ - 11.31^\\circ = 168.69^\\circ",
-      "\\hat{L} = \\beta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{1}{5}) = 180^\\circ - 11{,}31^\\circ = 168{,}69^\\circ",
+      "\\hat{L} = \\beta - \\alpha = 168{,}69^\\circ - 123{,}69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -6339,7 +6339,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\beta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\beta - \\alpha = 168{,}69^\\circ - 123{,}69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -6533,11 +6533,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-4 - (-2)}{-2 - 2} = \\frac{1}{2}",
       "\\tan\\alpha = m_{PL} = \\frac{1}{2}",
-      "\\alpha = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{1}{2}) = 26{,}57^\\circ",
       "m_{RL} = \\frac{-1 - (-2)}{-1 - 2} = - \\frac{1}{3}",
       "\\tan\\beta = m_{RL} = - \\frac{1}{3}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18.43^\\circ = 161.57^\\circ",
-      "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 161.57^\\circ - 26.57^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18{,}43^\\circ = 161{,}57^\\circ",
+      "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 161{,}57^\\circ - 26{,}57^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -6608,7 +6608,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 161.57^\\circ - 26.57^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 161{,}57^\\circ - 26{,}57^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -6802,11 +6802,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-7 - 5}{-3 - 7} = \\frac{6}{5}",
       "\\tan\\alpha = m_{PL} = \\frac{6}{5}",
-      "\\alpha = \\tan^{-1}(\\frac{6}{5}) = 50.19^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{6}{5}) = 50{,}19^\\circ",
       "m_{RL} = \\frac{-6 - 5}{8 - 7} = -11",
       "\\tan\\beta = m_{RL} = -11\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(-11) = 180^\\circ - 84.81^\\circ = 95.19^\\circ",
-      "\\hat{L} = \\beta - \\alpha = 95.19^\\circ - 50.19^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(-11) = 180^\\circ - 84{,}81^\\circ = 95{,}19^\\circ",
+      "\\hat{L} = \\beta - \\alpha = 95{,}19^\\circ - 50{,}19^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -6877,7 +6877,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\beta - \\alpha = 95.19^\\circ - 50.19^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\beta - \\alpha = 95{,}19^\\circ - 50{,}19^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -7071,11 +7071,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{3 - (-9)}{-5 - 5} = - \\frac{6}{5}",
       "\\tan\\alpha = m_{PL} = - \\frac{6}{5}\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{6}{5}) = 180^\\circ - 50.19^\\circ = 129.81^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{6}{5}) = 180^\\circ - 50{,}19^\\circ = 129{,}81^\\circ",
       "m_{RL} = \\frac{2 - (-9)}{6 - 5} = 11",
       "\\tan\\beta = m_{RL} = 11",
-      "\\beta = \\tan^{-1}(11) = 84.81^\\circ",
-      "\\hat{L} = \\alpha - \\beta = 129.81^\\circ - 84.81^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(11) = 84{,}81^\\circ",
+      "\\hat{L} = \\alpha - \\beta = 129{,}81^\\circ - 84{,}81^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -7146,7 +7146,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\alpha - \\beta = 129.81^\\circ - 84.81^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\alpha - \\beta = 129{,}81^\\circ - 84{,}81^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -7340,11 +7340,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{2 - (-8)}{-5 - (-3)} = -5",
       "\\tan\\alpha = m_{PL} = -5\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(-5) = 180^\\circ - 78.69^\\circ = 101.31^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(-5) = 180^\\circ - 78{,}69^\\circ = 101{,}31^\\circ",
       "m_{RL} = \\frac{-4 - (-8)}{-9 - (-3)} = - \\frac{2}{3}",
       "\\tan\\beta = m_{RL} = - \\frac{2}{3}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
-      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{2}{3}) = 180^\\circ - 33.69^\\circ = 146.31^\\circ",
-      "\\hat{L} = \\beta - \\alpha = 146.31^\\circ - 101.31^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{2}{3}) = 180^\\circ - 33{,}69^\\circ = 146{,}31^\\circ",
+      "\\hat{L} = \\beta - \\alpha = 146{,}31^\\circ - 101{,}31^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -7415,7 +7415,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\beta - \\alpha = 146.31^\\circ - 101.31^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\beta - \\alpha = 146{,}31^\\circ - 101{,}31^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -7609,11 +7609,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{-4 - 4}{-3 - 7} = \\frac{4}{5}",
       "\\tan\\alpha = m_{PL} = \\frac{4}{5}",
-      "\\alpha = \\tan^{-1}(\\frac{4}{5}) = 38.66^\\circ",
+      "\\alpha = \\tan^{-1}(\\frac{4}{5}) = 38{,}66^\\circ",
       "m_{RL} = \\frac{-5 - 4}{6 - 7} = 9",
       "\\tan\\beta = m_{RL} = 9",
-      "\\beta = \\tan^{-1}(9) = 83.66^\\circ",
-      "\\hat{L} = \\beta - \\alpha = 83.66^\\circ - 38.66^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(9) = 83{,}66^\\circ",
+      "\\hat{L} = \\beta - \\alpha = 83{,}66^\\circ - 38{,}66^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -7684,7 +7684,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = \\beta - \\alpha = 83.66^\\circ - 38.66^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = \\beta - \\alpha = 83{,}66^\\circ - 38{,}66^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -7878,11 +7878,11 @@
      "memo_steps": [
       "m_{PL} = \\frac{5 - (-1)}{-6 - 2} = - \\frac{3}{4}",
       "\\tan\\alpha = m_{PL} = - \\frac{3}{4}\\quad(m_{PL}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36.87^\\circ = 143.13^\\circ",
+      "\\alpha = 180^\\circ + \\tan^{-1}(- \\frac{3}{4}) = 180^\\circ - 36{,}87^\\circ = 143{,}13^\\circ",
       "m_{RL} = \\frac{-2 - (-1)}{-5 - 2} = \\frac{1}{7}",
       "\\tan\\beta = m_{RL} = \\frac{1}{7}",
-      "\\beta = \\tan^{-1}(\\frac{1}{7}) = 8.13^\\circ",
-      "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 143.13^\\circ - 8.13^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\beta = \\tan^{-1}(\\frac{1}{7}) = 8{,}13^\\circ",
+      "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 143{,}13^\\circ - 8{,}13^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
@@ -7953,7 +7953,7 @@
      "instruction": "Calculate the size of $\\hat{L}$.",
      "marks": 5,
      "memo_steps": [
-      "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 143.13^\\circ - 8.13^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+      "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 143{,}13^\\circ - 8{,}13^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
      ],
      "suffix": "5"
     },
