@@ -1,5 +1,6 @@
 // Links to one question of a paper. On the whole paper, each part has a button that
-// copies a link to that part alone, at this paper's number; a page of some parts has
+// copies a link to that part, at this paper's number, with the earlier parts of its
+// question that it uses (worksheets/part_needs.py), if any; a page of some parts has
 // one that draws the same parts again with new numbers. A link carries the paper, its
 // number and the part, and whether the memo is held back: never marks or answers.
 (() => {
@@ -24,8 +25,12 @@
 
   // the seed last: a chat app can leave a closing bracket, as in 6.2.2(b), off the
   // end of a link
-  const linkTo = num => `${location.origin}${location.pathname}?parts=${num}` +
+  const needs = JSON.parse(mount.dataset.needs);
+  const linkTo = nums => `${location.origin}${location.pathname}?parts=${nums.join(',')}` +
     `${here.get('memo') === '0' ? '&memo=0' : ''}&seed=${here.get('seed')}`;
+
+  const list = nums => nums.length < 2 ? nums.join('')
+    : `${nums.slice(0, -1).join(', ')} and ${nums[nums.length - 1]}`;
 
   for (const slot of document.querySelectorAll('.qsection .slot:not(.stem)')) {
     const num = slot.querySelector('.slot-num').textContent.trim();
@@ -37,14 +42,17 @@
     const said = document.createElement('span');
     said.className = 'pit-copied';
     said.setAttribute('role', 'status');
+    const earlier = needs[num] ?? [];
     let timer;
     copy.addEventListener('click', async () => {
-      const link = linkTo(num);
+      const link = linkTo([...earlier, num]);
       clearTimeout(timer);
       try {
         await navigator.clipboard.writeText(link);
-        said.textContent = 'Copied';
-        timer = setTimeout(() => { said.textContent = ''; }, 3000);
+        said.textContent = earlier.length
+          ? `Copied, with ${list(earlier)}, which it needs` : 'Copied';
+        // longer on the screen when there is more to read
+        timer = setTimeout(() => { said.textContent = ''; }, earlier.length ? 8000 : 3000);
       } catch {
         // no clipboard access (an old browser, or not https): show it, to copy by hand
         said.textContent = link;
