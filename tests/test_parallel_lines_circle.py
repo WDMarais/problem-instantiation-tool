@@ -182,7 +182,9 @@ def test_template_builds_five_parts_and_is_registered():
             assert [sp.auto_marks for sp in card.subparts] == [2, 2, 2, 2, 3]
             assert card.graph_svg.startswith("<svg")
             memo = card.subparts[4].memo_steps
-            assert memo[-1].endswith(rf"= {p['angle_AEG']}^\circ")
+            shown = memo[-1].rsplit("= ", 1)[1].removesuffix(r"^\circ")
+            assert "." not in shown  # an NSC memo prints 34{,}38
+            assert float(shown.replace("{,}", ".")) == p["angle_AEG"]
             # S's fractions are typeset, never printed as 17/13
             assert "/" not in " ".join(card.subparts[3].memo_steps)
     assert PROBLEMS[parallel_lines_circle.id].template is template_parallel_lines_circle

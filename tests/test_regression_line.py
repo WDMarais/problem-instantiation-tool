@@ -259,6 +259,8 @@ def test_mean_y_memo_is_exact_when_the_mean_terminates():
         memo = next(
             sp for sp in template_regression_line(p).subparts if sp.part == "mean_y"
         ).memo_steps[-1]
+        assert "." not in memo, seed  # an NSC memo prints 55{,}6
+        memo = memo.replace("{,}", ".")
         mean = Fraction(sum(p["ys"]), p["n"])
         if _terminates(mean):
             assert Fraction(memo.rsplit("= ", 1)[1]) == mean, seed
