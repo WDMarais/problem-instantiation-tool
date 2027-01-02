@@ -294,8 +294,10 @@ window.pitAttempts = (() => {
 
   // Takes an attempt from a file's text: checked against its own paper, line by line,
   // then kept as a tap on each mark would be. It is numbered after the attempts here
-  // already. Returns it as kept; refuses with one of the errors above, and then
-  // nothing is kept. Its results are dated the day it was sat: where it has no times,
+  // already. One that is here already is refused, unless the report has lost some of its
+  // results (they can be cleared, and the attempt stays): then those are put back.
+  // Returns it as kept; refuses with one of the errors above, and then nothing is
+  // kept. Its results are dated the day it was sat: where it has no times,
   // *askDay* is called once the rest is right, for "YYYY-MM-DD", or null for no answer.
   async function take(text, askDay) {
     let raw;
@@ -318,16 +320,25 @@ window.pitAttempts = (() => {
       ...x, attempt: 0, lines: Object.entries(x.lines).sort(), spent: Object.entries(x.spent).sort(),
     });
     const twin = list(a.doc, a.seed).find(b => same(b) === same(a));
-    if (twin) throw new DuplicateAttemptError(`it is here already, as attempt ${twin.attempt}`);
+    const skills = JSON.parse(page.querySelector('.pit-selfmark').dataset.skills);
+    const reported = new Set(window.pitResults.all().map(r => r.from));
+    const lost = !twin ? [] : lines.filter(p => skills[p.num] &&
+      twin.lines[p.num] !== undefined && !reported.has(sourceOf(twin, p.num)));
+    if (twin && !lost.length) {
+      throw new DuplicateAttemptError(`it is here already, as attempt ${twin.attempt}`);
+    }
 
     const ended = a.finished ?? a.started;
     const day = ended === null ? await askDay() : window.pitResults.today(new Date(ended));
     if (day === null) throw new AttemptUndatedError('no date was given');
 
+    if (twin) {
+      keepResults(twin, lost, skills, day);
+      return twin;
+    }
     const added = { ...a, attempt: nextNumber(a.doc, a.seed) };
     write(added);
     if (!kept) throw new AttemptNotKeptError('this browser is not keeping data for the site');
-    const skills = JSON.parse(page.querySelector('.pit-selfmark').dataset.skills);
     keepResults(added, lines, skills, day);
     return added;
   }

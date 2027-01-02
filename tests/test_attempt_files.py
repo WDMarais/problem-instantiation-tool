@@ -154,6 +154,32 @@ def test_an_attempt_with_no_times_asks_for_its_day(page):  # noqa: F811
     assert "1 question marked, 1 Dec 2026: " in page.locator("#my-report").inner_text()
 
 
+def test_a_cleared_report_takes_its_attempt_back(page):  # noqa: F811
+    """Clearing the report leaves the attempt stored, so its file fills the report again
+    rather than being refused as here already."""
+    page.goto(REPORT)
+    text = json.dumps(_attempt(marked_by="ai", lines={"1.1.5": 3, "2.1.1": 2}))
+    _add(page, text)
+    first = _stored(page, "localStorage")
+    page.click("text=Clear these results")
+    assert "Nothing to report yet" in page.locator("#my-report").inner_text()
+
+    said = _pick(page, text)
+    page.fill(f"{ASKED} input", "2026-12-01")
+    page.click(f"{ASKED} >> text=Add")
+    said.filter(has_text="Added: ").wait_for()
+    assert said.inner_text().endswith("attempt 1, with 2 lines marked.")
+    stored = _stored(page, "localStorage")
+    assert stored.keys() == first.keys(), "no second attempt"
+    assert stored[_key(1)] == first[_key(1)]
+    assert stored["pit.results"]["results"] == [
+        {**r, "date": "2026-12-01"} for r in first["pit.results"]["results"]
+    ]
+    assert "2 questions marked, 1 Dec 2026: " in page.locator("#my-report").inner_text()
+    assert _add(page, text).endswith("it is here already, as attempt 1.")
+    assert _stored(page, "localStorage") == stored
+
+
 def test_an_attempt_with_times_or_a_fault_is_not_asked_its_day(page):  # noqa: F811
     page.goto(REPORT)
     _pick(page, json.dumps(_attempt(lines={"1.9": 1})))
