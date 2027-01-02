@@ -141,7 +141,7 @@ def test_the_order_within_a_day_is_the_order_done(open_report):
 def test_a_missed_question_can_be_tried_again_with_new_numbers(open_report):
     page = open_report(RECORDS)
     href = page.locator(".mr-again").first.get_attribute("href")
-    m = re.fullmatch(r"(/paper/2024_nov_p1)\?seed=(\d+)&parts=1\.1\.5", href)
+    m = re.fullmatch(r"(/paper/2024_nov_p1)\?seed=(\d+)&parts=1\.1\.5&redo=1", href)
     assert m and 1 <= int(m[2]) <= 9999
 
 

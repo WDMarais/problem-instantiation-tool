@@ -330,7 +330,7 @@ SLOT_NUMS = re.compile(rf'<span class="slot-num">({NUM})</span>')
 def test_a_redo_set_is_those_parts_of_that_students_paper():
     # the parts a student dropped marks on, from a fresh paper: each is word for word
     # what the whole paper shows at that seed, so a report or a mark means the same
-    params = {"seed": 7, "parts": "1.1.2,4.3,9.1"}
+    params = {"seed": 7, "parts": "1.1.2,4.3,9.1", "redo": "1"}
     redo = client.get("/paper/2025_mj_p1", params=params)
     assert redo.status_code == 200
     whole = client.get("/paper/2025_mj_p1", params={"seed": 7}).text
@@ -340,6 +340,28 @@ def test_a_redo_set_is_those_parts_of_that_students_paper():
     assert len(rows) == 3 and set(rows) <= set(MEMO_ROW.findall(whole))
     assert "Redo: 3 parts of" in redo.text and "Paper #0007" in redo.text
     assert 'data-doc="paper/2025_mj_p1" data-seed="7"' in redo.text
+
+
+PAPER_SUB = re.compile(r'<div class="paper-sub">(.*?)</div>')
+
+
+@needs_deno
+@pytest.mark.parametrize(
+    ("parts", "redo", "said"),
+    [
+        # a link to a question may be someone's first visit: nothing to redo yet
+        ("1.1.1", None, "Question 1.1.1 · {} marks"),
+        ("4.3,1.1.2", None, "Questions 1.1.2 and 4.3 · {} marks"),
+        ("1.1.1,1.1.2,4.3", None, "Questions 1.1.1, 1.1.2 and 4.3 · {} marks"),
+        ("1.1.1,1.1.2,1.1.3,4.3,9.1", None, "5 questions from this paper · {} marks"),
+        ("1.1.1", "1", "Redo: 1 part of 2025 May/June P1, new numbers · {} marks"),
+    ],
+)
+def test_a_page_of_some_parts_says_which_and_only_a_redo_says_redo(parts, redo, said):
+    params = {"seed": 7, "parts": parts} | ({"redo": redo} if redo else {})
+    page = client.get("/paper/2025_mj_p1", params=params).text
+    marks = re.findall(r'<span class="slot-marks">\((\d+)\)</span>', page)
+    assert PAPER_SUB.findall(page) == [said.format(sum(int(m) for m in marks))]
 
 
 @needs_deno

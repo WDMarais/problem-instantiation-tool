@@ -135,7 +135,7 @@
     const seed = 1 + Math.floor(Math.random() * MAX_SEED);
     return el('a', {
       className: 'mr-again',
-      href: `/paper/${source.paper}?seed=${seed}&parts=${encodeURIComponent(source.number)}`,
+      href: `/paper/${source.paper}?seed=${seed}&parts=${encodeURIComponent(source.number)}&redo=1`,
       textContent: 'Try it with new numbers',
     });
   }
