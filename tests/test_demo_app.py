@@ -1071,7 +1071,7 @@ def _words(text: str) -> str:
 @pytest.mark.parametrize(
     ("control", "where"),
     [
-        ("Hand out a class", "index.html"),
+        ("Hand out to a class", "index.html"),
         ("Students", "index.html"),
         ("New class…", "index.html"),
         ("Memo at the end of each paper", "index.html"),

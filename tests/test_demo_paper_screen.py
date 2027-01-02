@@ -505,6 +505,19 @@ def test_each_part_of_a_paper_copies_a_link_to_itself_alone(page, held_back):
     assert page.locator("#memo").count() == (0 if held_back else 1)
 
 
+def test_a_part_that_uses_an_earlier_one_brings_it_along(page):
+    # 8.3 alone never gives p, q and r, which 8.1 works out
+    page.add_init_script(f"({COPIED})()")
+    page.goto(f"{ORIGIN}/paper/2026_mj_p1?seed=7#q8")
+    numbers = page.locator("#q8 .slot:not(.stem) .slot-num").all_text_contents()
+    page.locator("#q8 .pit-copy-link").nth(numbers.index("8.3")).click()
+    page.locator(".pit-copied:text('Copied, with 8.1, which it needs')").wait_for()
+    (link,) = page.evaluate("window.copied")
+    assert link == f"{ORIGIN}/paper/2026_mj_p1?parts=8.1,8.3&seed=7"
+    page.goto(link)
+    assert _part_numbers(page) == ["8.1", "8.3"]
+
+
 def test_without_a_clipboard_the_link_is_shown_to_copy(page):
     page.add_init_script(
         "Object.defineProperty(navigator, 'clipboard', { value: undefined })"

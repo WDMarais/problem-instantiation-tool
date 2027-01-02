@@ -96,6 +96,7 @@ from worksheets.paper import (
     render_paper_html,
     select_parts,
 )
+from worksheets.part_needs import earlier_parts
 from worksheets.practice_sets import LIVE as LIVE_WORKSHEETS
 from worksheets.practice_sets import TITLES as WORKSHEET_TITLES
 from worksheets.practice_sets import UnknownWorksheetError, worksheet
@@ -528,7 +529,8 @@ def paper_page(
         marks = sum(rs.slot.marks for rs in rendered)
         formulas = spec.curriculum == "nsc"
         page = _with_timer(page, doc, seed, marks, parts, formulas=formulas)
-        page = _with_question_links(page, doc, seed, memo, parts)
+        needs = {} if parts else earlier_parts(rendered)
+        page = _with_question_links(page, doc, seed, memo, parts, needs)
     if memo != "0":
         skills = paper_skills(rendered)
         page = _with_self_marking(page, doc, seed, skills, parts)
@@ -814,12 +816,18 @@ def _with_phone_viewport(page: str, doc: str) -> str:
 
 
 def _with_question_links(
-    page: str, doc: str, seed: int, memo: str, parts: str | None
+    page: str,
+    doc: str,
+    seed: int,
+    memo: str,
+    parts: str | None,
+    needs: dict[str, list[str]],
 ) -> str:
     """Links to one question of a paper. The whole paper gets a "copy link" under each
-    part (question.js); a page of some *parts* gets, at its foot and so after the
-    question and its memo, the same parts with new numbers and the way to the whole
-    paper, at this seed and opened at the same question."""
+    part (question.js), which brings along the earlier parts it *needs*; a page of some
+    *parts* gets, at its foot and so after the question and its memo, the same parts
+    with new numbers and the way to the whole paper, at this seed and opened at the
+    same question."""
     if "</main>" not in page or "</body>" not in page:
         raise PageIsNotReportable(f"{doc}: the rendered page has no </main> or </body>")
     if parts:
@@ -835,7 +843,8 @@ def _with_question_links(
         page = f"{before}{foot}</main>{after}"
     links = (
         f'<link rel="stylesheet" href="{_static("question.css")}">'
-        f'<div class="pit-question" data-parts="{parts or ""}" hidden></div>'
+        f'<div class="pit-question" data-parts="{parts or ""}"'
+        f' data-needs="{html.escape(json.dumps(needs))}" hidden></div>'
         f'<script src="{_static("question.js")}" defer></script>'
     )
     return page.replace("</body>", f"{links}</body>", 1)
