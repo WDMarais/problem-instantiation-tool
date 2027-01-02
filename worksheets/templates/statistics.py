@@ -538,7 +538,7 @@ def _regression_mean_y(v: _RegressionValues, *, conv: Conventions) -> PartText:
         [
             MemoLine(
                 rf"\bar{{y}} = \frac{{\sum y}}{{n}} "
-                rf"= \frac{{{v.y_sum}}}{{{v.n}}} {v.ybar_tex}",
+                rf"= \frac{{{v.y_sum}}}{{{v.n}}} {conv.num_tex(v.ybar_tex)}",
                 engine=1,
             )
         ],

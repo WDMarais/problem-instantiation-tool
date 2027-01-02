@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import dataclasses
 import functools
+import inspect
 from dataclasses import dataclass
 from typing import Any, Callable
 
@@ -60,11 +61,14 @@ class PartSpec:
 
 def bind_conv(parts: tuple[PartSpec, ...], conv: Conventions) -> tuple[PartSpec, ...]:
     """``parts`` with ``conv`` bound into each renderer, for a compound whose parts
-    print through a syllabus's conventions: every renderer of ``parts`` takes a
-    keyword-only ``conv``. ``compose_parts`` then renders them from the shared
+    print through a syllabus's conventions: into every renderer that takes a
+    keyword-only ``conv``; one that prints nothing they decide leaves it out.
+    ``compose_parts`` then renders them from the shared
     values as before."""
     return tuple(
         dataclasses.replace(s, render=functools.partial(s.render, conv=conv))
+        if "conv" in inspect.signature(s.render).parameters
+        else s
         for s in parts
     )
 

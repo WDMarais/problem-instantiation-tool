@@ -11,6 +11,7 @@ import sympy
 
 from content.steps import lines
 from content.steps.lines import DegenerateLineError
+from worksheets.conventions import CAMBRIDGE, NSC
 from worksheets.templates import _line_steps as memo
 
 L, S, N = (-4, 1), (4, 5), (-2, -3)
@@ -57,14 +58,19 @@ def test_the_newer_memos_print_their_steps_values():
         r"y = \frac{4}{3}x + \frac{19}{3}"
     )
     acute, obtuse = (
-        memo.inclination_memo(sympy.Rational(4, 3)),
-        memo.inclination_memo(-2),
+        memo.inclination_memo(sympy.Rational(4, 3), conv=NSC),
+        memo.inclination_memo(-2, conv=NSC),
     )
-    assert acute[-1].endswith(r"= 53.13^\circ")
-    assert r"\text{ obtuse}" in obtuse[0] and obtuse[-1].endswith(r"= 116.57^\circ")
+    assert acute[-1].endswith(r"= 53{,}13^\circ")
+    assert r"\text{ obtuse}" in obtuse[0] and obtuse[-1].endswith(r"= 116{,}57^\circ")
     # the angle at N from the two printed inclinations: 116.57 − 53.13
-    line = memo.acute_between_memo(r"L\hat{N}S", ("a", 53.13), ("b", 116.57))
-    assert line.endswith(r"= 63.44^\circ") and "116.57^\\circ - 53.13" in line
+    line = memo.acute_between_memo(r"L\hat{N}S", ("a", 53.13), ("b", 116.57), conv=NSC)
+    assert line.endswith(r"= 63{,}44^\circ") and "116{,}57^\\circ - 53{,}13" in line
+
+
+def test_an_angle_takes_the_syllabuss_decimal_mark():
+    line = memo.inclination_memo(sympy.Rational(4, 3), conv=CAMBRIDGE)[-1]
+    assert line.endswith(r"= 53.13^\circ")
 
 
 def test_a_surd_that_does_not_simplify_is_not_restated():
@@ -74,9 +80,11 @@ def test_a_surd_that_does_not_simplify_is_not_restated():
 
 
 def test_a_whole_angle_prints_whole():
-    assert memo.inclination_memo(1)[-1].endswith(r"= 45^\circ")
-    assert memo.inclination_memo(-1)[-1].endswith(r"180^\circ - 45^\circ = 135^\circ")
-    line = memo.acute_between_memo("x", ("a", 45.0), ("b", 135.0))
+    assert memo.inclination_memo(1, conv=NSC)[-1].endswith(r"= 45^\circ")
+    assert memo.inclination_memo(-1, conv=NSC)[-1].endswith(
+        r"180^\circ - 45^\circ = 135^\circ"
+    )
+    line = memo.acute_between_memo("x", ("a", 45.0), ("b", 135.0), conv=NSC)
     assert line.endswith(r"135^\circ - 45^\circ = 90^\circ")
 
 

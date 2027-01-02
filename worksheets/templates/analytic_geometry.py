@@ -1289,7 +1289,9 @@ def template_parallel_lines_circle(
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(PARALLEL_PARTS, parallel_lines_circle, v, detail),
+        subparts=compose_parts(
+            bind_conv(PARALLEL_PARTS, conv), parallel_lines_circle, v, detail
+        ),
         graph_svg=_parallel_scene(params),
     )
 
@@ -1412,7 +1414,8 @@ def _pl_circle(v: _ParallelValues) -> PartText:
     )
 
 
-def _pl_angle(v: _ParallelValues) -> PartText:
+def _pl_angle(v: _ParallelValues, *, conv: Conventions) -> PartText:
+    deg = conv.dp2_trim
     t_ae = round(lines.inclination(v.ae_m), 2)
     t_lf = round(lines.inclination(v.m), 2)
     hi, lo = (
@@ -1427,12 +1430,18 @@ def _pl_angle(v: _ParallelValues) -> PartText:
         r"Calculate the size of $\hat{AEG}$.",
         [
             *_ticked(
-                inclination_memo(v.ae_m, "m_{AE}", r"\theta_{AE}"), (0, 1), (1, 0)
+                inclination_memo(v.ae_m, "m_{AE}", r"\theta_{AE}", conv=conv),
+                (0, 1),
+                (1, 0),
             ),
-            *_ticked(inclination_memo(v.m, "m_{LF}", r"\theta_{LF}"), (0, 0), (1, 0)),
+            *_ticked(
+                inclination_memo(v.m, "m_{LF}", r"\theta_{LF}", conv=conv),
+                (0, 0),
+                (1, 0),
+            ),
             _ml(
-                rf"\hat{{AEG}} = {hi} - {lo} = {max(t_ae, t_lf)}^\circ - "
-                rf"{min(t_ae, t_lf)}^\circ = {v.angle}^\circ",
+                rf"\hat{{AEG}} = {hi} - {lo} = {deg(max(t_ae, t_lf))}^\circ - "
+                rf"{deg(min(t_ae, t_lf))}^\circ = {deg(v.angle)}^\circ",
                 e=1,
             ),
         ],
@@ -1582,11 +1591,12 @@ def template_angle_between_lines(
     m1, m2 = sympy.latex(params["m1"]), sympy.latex(params["m2"])
     t1, t2 = params["theta1"], params["theta2"]
     ab = params["angle_between"]
+    deg = conv.dp2_trim
     full = [
         rf"m_{{AB}} = {m1},\quad m_{{CD}} = {m2}",
-        rf"\theta_1 = \tan^{{-1}} m_{{AB}} = {t1}^\circ,\quad "
-        rf"\theta_2 = \tan^{{-1}} m_{{CD}} = {t2}^\circ",
-        rf"\theta = |\theta_1 - \theta_2| \to {ab}^\circ\ (\text{{acute}})",
+        rf"\theta_1 = \tan^{{-1}} m_{{AB}} = {deg(t1)}^\circ,\quad "
+        rf"\theta_2 = \tan^{{-1}} m_{{CD}} = {deg(t2)}^\circ",
+        rf"\theta = |\theta_1 - \theta_2| \to {deg(ab)}^\circ\ (\text{{acute}})",
     ]
     return ProblemCard(
         instruction=(
@@ -1608,7 +1618,7 @@ def template_inclination_angle(
     x2, y2 = params["x2"], params["y2"]
     m_tex = params["gradient_latex"]
     grad_step = rf"m = \frac{{{y2} - ({y1})}}{{{x2} - ({x1})}} = {m_tex}"
-    full = [grad_step, *inclination_memo(params["gradient"])]
+    full = [grad_step, *inclination_memo(params["gradient"], conv=conv)]
     return ProblemCard(
         instruction=(
             r"Find the gradient of line $AB$ and its angle of inclination $\theta$ "
@@ -1788,7 +1798,10 @@ def template_circle_perpendicular_tangents(
         display_math="",
         worked_steps=[],
         subparts=compose_parts(
-            PERP_TANGENTS_PARTS, circle_perpendicular_tangents, v, detail
+            bind_conv(PERP_TANGENTS_PARTS, conv),
+            circle_perpendicular_tangents,
+            v,
+            detail,
         ),
         graph_svg=_perp_tangents_scene(v),
     )
@@ -1869,7 +1882,7 @@ def _perp_tangents_d(v: _PerpTangentsValues) -> PartText:
     )
 
 
-def _perp_tangents_angle_l(v: _PerpTangentsValues) -> PartText:
+def _perp_tangents_angle_l(v: _PerpTangentsValues, *, conv: Conventions) -> PartText:
     ask = v.model.ask("angle_l")
     m_pl, m_rl = ask.result("m_PL"), ask.result("m_RL")
     t_pl, t_rl = ask.result("incl_PL"), ask.result("incl_RL")
@@ -1877,11 +1890,17 @@ def _perp_tangents_angle_l(v: _PerpTangentsValues) -> PartText:
         r"Calculate the size of $\hat{L}$.",
         [
             _ml(gradient_memo("PL", v.p, v.end), e=1),
-            *_ticked(inclination_memo(m_pl, "m_{PL}", r"\alpha"), (0, 0), (1, 0)),
+            *_ticked(
+                inclination_memo(m_pl, "m_{PL}", r"\alpha", conv=conv), (0, 0), (1, 0)
+            ),
             _ml(gradient_memo("RL", v.r, v.end), e=1),
-            *_ticked(inclination_memo(m_rl, "m_{RL}", r"\beta"), (0, 0), (1, 0)),
+            *_ticked(
+                inclination_memo(m_rl, "m_{RL}", r"\beta", conv=conv), (0, 0), (1, 0)
+            ),
             _ml(
-                acute_between_memo(r"\hat{L}", (r"\alpha", t_pl), (r"\beta", t_rl))
+                acute_between_memo(
+                    r"\hat{L}", (r"\alpha", t_pl), (r"\beta", t_rl), conv=conv
+                )
                 + r"\quad (\text{ext } \angle \text{ of } \triangle)",
                 e=1,
             ),
@@ -2192,7 +2211,7 @@ def template_right_triangle_circumcentre(
         display_math="",
         worked_steps=[],
         subparts=compose_parts(
-            RIGHT_TRIANGLE_CIRCUMCENTRE_PARTS,
+            bind_conv(RIGHT_TRIANGLE_CIRCUMCENTRE_PARTS, conv),
             right_triangle_circumcentre,
             params,
             detail,
@@ -2230,43 +2249,47 @@ def _rt_gradient(p: dict) -> PartText:
     )
 
 
-def _rt_inclination(p: dict) -> PartText:
+def _rt_inclination(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         r"Calculate the size of $\theta$.",
-        _ticked(inclination_memo(p["m_SN"], "m_{SN}", r"\theta"), (0, 1), (1, 0)),
+        _ticked(
+            inclination_memo(p["m_SN"], "m_{SN}", r"\theta", conv=conv), (0, 1), (1, 0)
+        ),
     )
 
 
-def _rt_angle_n(p: dict) -> PartText:
+def _rt_angle_n(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         r"Calculate the size of $L\hat{N}S$.",
         [
             _ml(gradient_memo("LN", p["L"], p["N"]), e=1),
-            *_ticked(inclination_memo(p["m_LN"], "m_{LN}", r"\alpha"), (0, 0), (0, 1)),
-            *_rt_between(p["incl_LN"], p["theta"], p["angle_N"]),
+            *_ticked(
+                inclination_memo(p["m_LN"], "m_{LN}", r"\alpha", conv=conv),
+                (0, 0),
+                (0, 1),
+            ),
+            *_rt_between(p["incl_LN"], p["theta"], p["angle_N"], conv=conv),
         ],
     )
 
 
-def _deg(x: float) -> str:
-    """A degree value as the memo prints it: to 2 dp, a whole one without ``.0``."""
-    return str(int(x)) if x == int(x) else str(round(x, 2))
-
-
-def _rt_between(alpha: float, theta: float, angle: float) -> list[str]:
+def _rt_between(
+    alpha: float, theta: float, angle: float, *, conv: Conventions
+) -> list[str]:
     """LN̂S from the inclinations of LN (α) and SN (θ): their difference is the
     angle between the lines; when that is obtuse, LN̂S is its supplement."""
     (s1, t1), (s2, t2) = sorted(
         ((r"\alpha", alpha), (r"\theta", theta)), key=lambda st: -st[1]
     )
+    deg = conv.dp2_trim
     diff = round(t1 - t2, 2)
-    first = rf"{s1} - {s2} = {_deg(t1)}^\circ - {_deg(t2)}^\circ = {_deg(diff)}^\circ"
+    first = rf"{s1} - {s2} = {deg(t1)}^\circ - {deg(t2)}^\circ = {deg(diff)}^\circ"
     if diff <= 90:
         return [_ml(rf"L\hat{{N}}S = {first}", e=1)]
     return [
         first,
         _ml(
-            rf"L\hat{{N}}S = 180^\circ - {_deg(diff)}^\circ = {_deg(angle)}^\circ"
+            rf"L\hat{{N}}S = 180^\circ - {deg(diff)}^\circ = {deg(angle)}^\circ"
             r"\quad(\angle\text{s on a straight line})",
             e=1,
         ),
@@ -2317,7 +2340,8 @@ def _rt_centre(p: dict) -> PartText:
     )
 
 
-def _rt_angle_p(p: dict) -> PartText:
+def _rt_angle_p(p: dict, *, conv: Conventions) -> PartText:
+    deg = conv.dp2_trim
     return PartText(
         r"Calculate the size of $L\hat{P}S$.",
         [
@@ -2327,8 +2351,8 @@ def _rt_angle_p(p: dict) -> PartText:
                 h=1,
             ),
             _ml(
-                rf"L\hat{{P}}S = 2L\hat{{N}}S = 2({_deg(p['angle_N'])}^\circ) = "
-                rf"{_deg(p['angle_P'])}^\circ"
+                rf"L\hat{{P}}S = 2L\hat{{N}}S = 2({deg(p['angle_N'])}^\circ) = "
+                rf"{deg(p['angle_P'])}^\circ"
                 r"\quad(\angle \text{ at centre} = "
                 r"2\times\angle\text{ at circumference})",
                 e=1,
@@ -2366,7 +2390,10 @@ def template_parallelogram_foot_area(
         display_math="",
         worked_steps=[],
         subparts=compose_parts(
-            PARALLELOGRAM_FOOT_AREA_PARTS, parallelogram_foot_area, params, detail
+            bind_conv(PARALLELOGRAM_FOOT_AREA_PARTS, conv),
+            parallelogram_foot_area,
+            params,
+            detail,
         ),
         graph_svg=_labelled_triangle_scene(params, ("P", "Q", "R")),
     )
@@ -2413,10 +2440,12 @@ def _pfa_gradient(p: dict) -> PartText:
     )
 
 
-def _pfa_inclination(p: dict) -> PartText:
+def _pfa_inclination(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         r"Calculate the size of $\theta$.",
-        _ticked(inclination_memo(p["m_QR"], "m_{QR}", r"\theta"), (0, 1), (1, 0)),
+        _ticked(
+            inclination_memo(p["m_QR"], "m_{QR}", r"\theta", conv=conv), (0, 1), (1, 0)
+        ),
     )
 
 
@@ -2690,16 +2719,25 @@ def _cta_apex(p: dict, *, conv: Conventions) -> PartText:
 
 
 def _cta_angle(p: dict, *, conv: Conventions) -> PartText:
+    deg = conv.dp2_trim
     return PartText(
         r"Calculate the size of $A\hat{C}B$.",
         [
             r"\alpha, \beta: \text{the inclinations of } BC \text{ and } AC",
-            *_ticked(inclination_memo(p["m_BC"], "m_{BC}", r"\alpha"), (0, 0), (0, 1)),
+            *_ticked(
+                inclination_memo(p["m_BC"], "m_{BC}", r"\alpha", conv=conv),
+                (0, 0),
+                (0, 1),
+            ),
             gradient_memo("AC", p["A"], p["C"]),
-            *_ticked(inclination_memo(p["m_AC"], "m_{AC}", r"\beta"), (0, 1), (0, 1)),
+            *_ticked(
+                inclination_memo(p["m_AC"], "m_{AC}", r"\beta", conv=conv),
+                (0, 1),
+                (0, 1),
+            ),
             _ml(
-                rf"A\hat{{C}}B = \beta - \alpha = {_deg(p['beta'])}^\circ - "
-                rf"{_deg(p['alpha'])}^\circ = {_deg(p['angle_C'])}^\circ"
+                rf"A\hat{{C}}B = \beta - \alpha = {deg(p['beta'])}^\circ - "
+                rf"{deg(p['alpha'])}^\circ = {deg(p['angle_C'])}^\circ"
                 r"\quad(\text{ext. } \angle \text{ of } \triangle)",
                 e=1,
             ),

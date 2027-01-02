@@ -1083,7 +1083,7 @@ def template_cubic_inflection_tangent(
         worked_steps=[],
         # the parts read the model's results, laid over the params
         subparts=compose_parts(
-            CUBIC_INFLECTION_TANGENT_PARTS,
+            bind_conv(CUBIC_INFLECTION_TANGENT_PARTS, conv),
             cubic_inflection_tangent,
             {**p, **inflection_tangent_model(p).results()},
             detail,
@@ -1238,14 +1238,14 @@ def _it_tangent(p: dict) -> PartText:
     )
 
 
-def _it_inclination(p: dict) -> PartText:
+def _it_inclination(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         r"Calculate the size of the angle $\theta$ that this tangent makes with the "
         r"positive $x$-axis.",
         # tan θ = m by hand, θ graded
         [
             MemoLine(line, engine=i, hand=1 - i)
-            for i, line in enumerate(inclination_memo(p["m"]))
+            for i, line in enumerate(inclination_memo(p["m"], conv=conv))
         ],
     )
 
