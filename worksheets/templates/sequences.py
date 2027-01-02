@@ -1120,6 +1120,27 @@ def _quad_x_general(p: dict, conv: Conventions) -> PartText:
     )
 
 
+def _quad_x_general_show(p: dict, conv: Conventions) -> PartText:
+    """ "general" with its result printed, and x too, so a wrong x isn't carried on:
+    the three equations earn the marks, by hand."""
+    ask = quad_pattern_in_x_model(p).ask("general")
+    a, b, c, x = (ask.result(k) for k in ("a", "b", "c", "x"))
+    t = list(ask.result("values"))
+    d = [t[i + 1] - t[i] for i in range(3)]
+    general = sympy.latex(ask.result("general_term"))
+    return PartText(
+        rf"Given that $x = {x}$, show that $T_n = {general}$.",
+        [
+            rf"x = {x}:\quad " + r";\ ".join(str(v) for v in t),
+            rf"\Delta:\ {d[0]};\ {d[1]};\ {d[2]}\qquad \Delta^2:\ {2 * a}",
+            MemoLine(rf"2a = {2 * a} \;\Rightarrow\; a = {a}", hand=1),
+            MemoLine(rf"3a + b = {d[0]} \;\Rightarrow\; b = {b}", hand=1),
+            MemoLine(rf"a + b + c = {t[0]} \;\Rightarrow\; c = {c}", hand=1),
+            rf"T_n = {general}",
+        ],
+    )
+
+
 def _quad_x_sum(p: dict, conv: Conventions) -> PartText:
     m = quad_pattern_in_x_model(p)
     ask = m.ask("n_sum")
@@ -1164,6 +1185,7 @@ QUAD_X_PARTS = (
     PartSpec("x", _quad_x_value, default_marks=4),
     PartSpec("general", _quad_x_general, default_marks=3),
     PartSpec("n_sum", _quad_x_sum, default_marks=4),
+    PartSpec("general_show", _quad_x_general_show, default_marks=3, paper_only=True),
 )
 
 
@@ -1364,6 +1386,27 @@ def _as_sum(p: dict) -> PartText:
     )
 
 
+def _as_sum_show(p: dict) -> PartText:
+    """ "sum_formula" with S_n printed: the substitution and the simplifying earn the
+    marks, by hand."""
+    m = arith_series_term_sum_sigma_model(p)
+    ask = m.ask("sum_formula")
+    a, d = m.givens["a"], ask.result("d")
+    total = sympy.latex(ask.result("sum_expr"))
+    return PartText(
+        rf"Show that $S_n = {total}$.",
+        [
+            MemoLine(
+                rf"S_n = \frac{{n}}{{2}}\left[2({a}) + (n - 1)({d})\right]", hand=1
+            ),
+            MemoLine(
+                rf"S_n = \frac{{n}}{{2}}\left[{_lin_n(d, 2 * a - d)}\right]", hand=1
+            ),
+            rf"S_n = {total}",
+        ],
+    )
+
+
 def _as_sigma(p: dict) -> PartText:
     m = arith_series_term_sum_sigma_model(p)
     ask = m.ask("sigma")
@@ -1384,6 +1427,7 @@ ARITH_SERIES_PARTS = (
     PartSpec("term", _as_term, default_marks=2),
     PartSpec("sum_formula", _as_sum, default_marks=2),
     PartSpec("sigma", _as_sigma, default_marks=2),
+    PartSpec("sum_formula_show", _as_sum_show, default_marks=2, paper_only=True),
 )
 
 

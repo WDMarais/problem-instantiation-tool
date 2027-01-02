@@ -175,8 +175,9 @@ class SubPart:
     # a figure the memo shows under its lines (kept by the short memo too: for a
     # part answered on a diagram, the filled diagram is the answer)
     memo_svg: str | None = None
-    # another paper's marking of a part already on the card (one mark where the
-    # usual part gives two): only a paper that picks it shows it, never a worksheet
+    # another form of a part already on the card (one mark where the usual part
+    # gives two, or its "show that", which prints the result): only a paper that
+    # picks it shows it, never a worksheet
     paper_only: bool = False
     # the kind of answer it takes (worksheets.items); None → working space
     response: Taps | Explain | Drawn | Quantity | None = None

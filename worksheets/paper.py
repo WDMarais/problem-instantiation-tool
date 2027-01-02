@@ -138,7 +138,12 @@ class PartPick:
     steps' ``"part"`` tag). ``marks`` is this paper's headline for it — another
     year may give 3 where 2025 gave 2 — defaulting to the part's own; ``suffix``
     numbers it (e.g. ``"4.1"``), defaulting to its 1-based position among the
-    picks."""
+    picks.
+
+    ``show`` names the part's "show that" form, a paper-only part that prints the
+    result: ``SHOW_THAT_SHARE`` of seeds print it in place of ``key``
+    (``shows_result``). The part keeps its number, its marks and its name in a
+    student's record (``RenderedSlot.part`` stays ``key``) either way."""
 
     key: str
     marks: int | None = None
@@ -146,6 +151,22 @@ class PartPick:
     stand_in: str | None = None  # a STAND_IN_KINDS entry; None → the slot's own
     # this paper's hand ticks on the part's keyed memo lines (see PaperSlot)
     hand_ticks: tuple[tuple[str, int], ...] = ()
+    show: str | None = None  # the "show that" form's key; None → always ``key``
+
+
+# How many seeds in how many print a part's "show that" form, where it has one: the
+# source always does, and "determine" stays common enough to practise (the user,
+# 2027-01-01).
+SHOW_THAT_SHARE = (2, 3)
+
+
+def shows_result(source: str, number: str, seed: int | None) -> bool:
+    """Whether part ``number`` of the paper ``source`` prints its "show that" form at
+    ``seed``. Drawn on a stream of its own, so the choice moves no number in the
+    paper, and the same link always prints the same form."""
+    shown, of = SHOW_THAT_SHARE
+    key = None if seed is None else f"show that|{source}|{number}|{seed}"
+    return random.Random(key).randrange(of) < shown
 
 
 # What a STAND-IN slot differs from its source item in, as ``PaperSlot.stand_in``
@@ -369,18 +390,37 @@ def _is_part_of(number: str, parent: str) -> bool:
     return SlotNumber.parse(number).is_part_of(SlotNumber.parse(parent))
 
 
-def _pick_subparts(slot, subparts) -> list:
+def _pick_number(slot, pick: PartPick, position: int) -> str:
+    """A picked part's printed number, by its suffix or else its 1-based position
+    among the picks."""
+    suffix = pick.suffix if pick.suffix is not None else str(position)
+    return part_number(slot.number, suffix)
+
+
+def _shown_parts(slot, source: str, seed: int | None) -> frozenset[str]:
+    """The keys of ``slot``'s picks that print their "show that" form at ``seed``."""
+    return frozenset(
+        pick.key
+        for i, pick in enumerate(_picks(slot), start=1)
+        if pick.show is not None
+        and shows_result(source, _pick_number(slot, pick, i), seed)
+    )
+
+
+def _pick_subparts(slot, subparts, shown: frozenset[str] = frozenset()) -> list:
     """The sub-parts ``slot.parts`` asks for, in its order, each with the pick's
     marks (default: the part's own) and number (default: its 1-based position
     among the picks — a part's own suffix is its default paper's numbering, not
-    this one's). Raises for a repeated or unknown key, a pick worth no marks, or
+    this one's). A pick in ``shown`` takes its "show that" form, under the pick's own
+    key. Raises for a repeated or unknown key, a pick worth no marks, or
     one worth fewer marks than the engine grades."""
     by_key = {sp.part: sp for sp in subparts}
     keys = [p.key for p in _picks(slot)]
     repeated = sorted({k for k in keys if keys.count(k) > 1})
     if repeated:
         raise ValueError(f"slot {slot.number}: parts {repeated} picked more than once")
-    unknown = [k for k in keys if k not in by_key]
+    forms = [p.show for p in _picks(slot) if p.show is not None]
+    unknown = [k for k in keys + forms if k not in by_key]
     if unknown:
         raise ValueError(
             f"slot {slot.number}: {slot.problem_id} has no parts {unknown}; its "
@@ -389,6 +429,8 @@ def _pick_subparts(slot, subparts) -> list:
     picked = []
     for i, pick in enumerate(_picks(slot), start=1):
         sp = by_key[pick.key]
+        if pick.key in shown:
+            sp = replace(by_key[pick.show], part=pick.key)
         marks = sp.marks if pick.marks is None else pick.marks
         if marks <= 0:
             raise ValueError(
@@ -405,13 +447,15 @@ def _pick_subparts(slot, subparts) -> list:
     return picked
 
 
-def _picked_marks(problem, slot) -> int:
+def _picked_marks(problem, slot, shown: frozenset[str] = frozenset()) -> int:
     """The canonical total over ``slot``'s picked parts: the marks on the verifier
     steps the engine keeps for them (``select_part_steps``). A picked part with no
-    steps — wholly hand-marked — adds nothing."""
+    steps — wholly hand-marked — adds nothing. A pick in ``shown`` counts as its
+    "show that" form."""
     spec = problem.verifier_spec
     tagged = {s.get("part") for s in (spec if isinstance(spec, list) else [spec])}
-    graded = list(dict.fromkeys(p.key for p in _picks(slot) if p.key in tagged))
+    picked = (p.show if p.key in shown else p.key for p in _picks(slot))
+    graded = list(dict.fromkeys(k for k in picked if k in tagged))
     if not graded:
         return 0
     return sum(
@@ -436,19 +480,22 @@ def _prices_single_answer(problem, slot, gen_marks: int) -> bool:
     return slot.auto_marks < gen_marks
 
 
-def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
+def _expand_compound(
+    slot, card, gen_marks: int | None, shown: frozenset[str] = frozenset()
+) -> list[RenderedSlot]:
     """Expand one compound (shared-stem) slot into a stem RenderedSlot (instruction +
     diagram, no marks) followed by one RenderedSlot per sub-part, all from the single
     instantiation ``card``. ``slot.parts`` picks which sub-parts appear
-    (``_pick_subparts``); ``gen_marks`` is then the picked parts' canonical total.
+    (``_pick_subparts``), those in ``shown`` as their "show that" form; ``gen_marks``
+    is then the picked parts' canonical total.
     The honest mark split is enforced across the sub-parts: every sub-part's
     ``auto_marks`` sums to the generator's canonical verifier total (a checkable
     claim about what the engine grades), and the headline ``marks`` sum to the
     slot's declared total — the compound analogue of the per-slot check."""
     subparts = card.subparts
     if slot.parts is not None:
-        # a pick may name a paper-only part, another marking of one on the card
-        subparts = _pick_subparts(slot, subparts + card.paper_parts)
+        # a pick may name a paper-only part, another form of one on the card
+        subparts = _pick_subparts(slot, subparts + card.paper_parts, shown)
     auto_sum = sum(sp.auto_marks for sp in subparts)
     marks_sum = sum(sp.marks for sp in subparts)
     if gen_marks is not None and auto_sum != gen_marks:
@@ -543,9 +590,11 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
                         f"slot {slot.number}: hand_ticks on a compound slot "
                         f"({slot.problem_id}) — a part's PartPick sets its own"
                     )
+                shown: frozenset[str] = frozenset()
                 if slot.parts is not None:
-                    gen_marks = _picked_marks(entry.problem, slot)
-                out.extend(_expand_compound(slot, card, gen_marks))
+                    shown = _shown_parts(slot, spec.source, seed)
+                    gen_marks = _picked_marks(entry.problem, slot, shown)
+                out.extend(_expand_compound(slot, card, gen_marks, shown))
                 continue
             if slot.parts is not None:
                 raise ValueError(
@@ -2793,17 +2842,26 @@ _NOV2024_P2 = PaperSpec(
             problem_id="started_block_charge",
         ),
         # Question 3 — triangle ACD. A COMPOUND slot asking all seven of
-        # analytic_geometry_acd's parts in the source's order. Two differences: 3.3
-        # asks k outright where the source has the student show its value, and 3.7
-        # places A above or below the x-axis where the source names a quadrant. The
-        # 19 headline marks split 8 engine-graded (each final value, A's two
-        # coordinates a mark each) + 11 hand-marked (the derivations).
+        # analytic_geometry_acd's parts in the source's order. 3.3 is the
+        # source's show-that on 2 seeds in 3 and asks for k outright on the rest. One
+        # difference: 3.7 places A above or below the x-axis where the source names a
+        # quadrant. The 19 headline marks split 8 engine-graded (each final value,
+        # A's two coordinates a mark each) + 11 hand-marked (the derivations), or
+        # 7 + 12 where k is shown.
         PaperSlot(
             "3",
             19,
             "triangle ACD — side DC, k, DB/DC, an area ratio, the vertex A",
             problem_id="analytic_geometry_acd",
-            parts=("grad_DC", "line_DC", "k", "DC", "DB_DC", "area_ratio", "A"),
+            parts=(
+                "grad_DC",
+                "line_DC",
+                PartPick("k", show="k_show"),
+                "DC",
+                "DB_DC",
+                "area_ratio",
+                "A",
+            ),
         ),
         # Question 4 — the circle. A COMPOUND slot: a circle with a general centre M,
         # P on it with the tangent ST, the diameter PL, and R a quarter turn round
@@ -3166,12 +3224,11 @@ _NOV2024_P1 = PaperSpec(
             ),
         ),
         # Question 6 — parabola_and_line, built for the corpus's most-set function
-        # question (2026-10-16). 6.1 and 6.3 fit as-is. 6.2 is a STAND-IN for the
-        # source's show-that: ours asks for g outright, with the same gradient and
-        # point-substituted lines. 6.4 is a STAND-IN for the source's translate-f-
-        # until-g-is-tangent: ours moves the line (y = mx + k) rather than the
-        # parabola, through the same f′(x) = m chain, so the marks land on the
-        # same lines; the translation reading is the gap left.
+        # question (2026-10-16). 6.1 and 6.3 fit as-is. 6.2 is the source's show-that
+        # on 2 seeds in 3 and asks for g outright on the rest. 6.4 is a STAND-IN for
+        # the source's translate-f-until-g-is-tangent: ours moves the line
+        # (y = mx + k) rather than the parabola, through the same f′(x) = m chain, so
+        # the marks land on the same lines; the translation reading is the gap left.
         PaperSlot(
             "6",
             15,
@@ -3179,7 +3236,7 @@ _NOV2024_P1 = PaperSpec(
             problem_id="parabola_and_line",
             parts=(
                 PartPick("turning_point", 3, "1"),
-                PartPick("g", 3, "2", stand_in="given"),
+                PartPick("g", 3, "2", show="g_show"),
                 PartPick("max_distance", 4, "3"),
                 PartPick("k_tangent", 5, "4", stand_in="object"),
             ),
@@ -4186,8 +4243,8 @@ _MJ2026_P1 = PaperSpec(
         ),
         #
         # Question 2.1 — arith_series_term_sum_sigma, built for it (2026-10-20):
-        # the whole question, one series. STAND-IN (given): 2.1.2 is a show-that;
-        # ours asks for Sₙ outright, simplified. 2.1.3's Σ runs from part-way to
+        # the whole question, one series. 2.1.2 is the source's show-that on 2 seeds
+        # in 3 and asks for Sₙ outright on the rest. 2.1.3's Σ runs from part-way to
         # the term found in 2.1.1, as the source's does.
         PaperSlot(
             "2.1",
@@ -4196,13 +4253,13 @@ _MJ2026_P1 = PaperSpec(
             problem_id="arith_series_term_sum_sigma",
             parts=(
                 PartPick("term", suffix="1"),
-                PartPick("sum_formula", suffix="2", stand_in="given"),
+                PartPick("sum_formula", suffix="2", show="sum_formula_show"),
                 PartPick("sigma", suffix="3"),
             ),
         ),
         # Question 2.2 — quad_pattern_in_x, built for it (2026-10-19): the whole
-        # question. STAND-IN (given): 2.2.2 is a show-that from the x found in
-        # 2.2.1; ours asks for the general term outright. 2.2.3's target is
+        # question. 2.2.2 is the source's show-that, x given, on 2 seeds in 3 and
+        # asks for the general term outright on the rest. 2.2.3's target is
         # "less than" or "greater than" by the sign of the second difference.
         PaperSlot(
             "2.2",
@@ -4211,7 +4268,7 @@ _MJ2026_P1 = PaperSpec(
             problem_id="quad_pattern_in_x",
             parts=(
                 PartPick("x", suffix="1"),
-                PartPick("general", suffix="2", stand_in="given"),
+                PartPick("general", suffix="2", show="general_show"),
                 PartPick("n_sum", suffix="3"),
             ),
         ),
@@ -4330,7 +4387,8 @@ _MJ2026_P1 = PaperSpec(
         ),
         #
         # Question 8 — cubic_double_root, built for it (2026-10-19): the whole
-        # question. STAND-IN (given): 8.1 is a show-that; ours asks for p, q and r.
+        # question. 8.1 is the source's show-that on 2 seeds in 3, and asks for p, q
+        # and r outright on the rest.
         # 8.4's tangent point is "between B and C" when the draw allows it, as the
         # source's is, else "to the left (right) of C".
         PaperSlot(
@@ -4340,7 +4398,7 @@ _MJ2026_P1 = PaperSpec(
             "tangent",
             problem_id="cubic_double_root",
             parts=(
-                PartPick("coefficients", suffix="1", stand_in="given"),
+                PartPick("coefficients", suffix="1", show="coefficients_show"),
                 PartPick("ob", suffix="2"),
                 PartPick("inflection", suffix="3"),
                 PartPick("tangent", suffix="4"),
@@ -4445,8 +4503,8 @@ _MJ2026_P2 = PaperSpec(
                 PartPick("angle", 4, "5"),
             ),
         ),
-        # Question 4 whole — a COMPOUND from circle_diameter_tangent. STAND-IN
-        # (given): 4.2 shows T is a given point; ours asks for T, the same working.
+        # Question 4 whole — a COMPOUND from circle_diameter_tangent. 4.2 is
+        # the source's show-that on 2 seeds in 3 and asks for T outright on the rest.
         PaperSlot(
             "4",
             22,
@@ -4454,7 +4512,7 @@ _MJ2026_P2 = PaperSpec(
             problem_id="circle_diameter_tangent",
             parts=(
                 PartPick("centre", 2, "1"),
-                PartPick("T", 4, "2", stand_in="given"),
+                PartPick("T", 4, "2", show="T_show"),
                 PartPick("V", 2, "3"),
                 PartPick("grad_TR", 2, "4"),
                 PartPick("tangent", 5, "5"),

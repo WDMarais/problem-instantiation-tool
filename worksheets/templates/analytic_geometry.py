@@ -513,6 +513,17 @@ def _acd_k(v: _AcdValues) -> PartText:
     )
 
 
+def _acd_k_show(v: _AcdValues) -> PartText:
+    """ "k" with its value printed: putting B into DC's equation earns the mark."""
+    return PartText(
+        rf"Show that $k = {v.k}$.",
+        [
+            _ml(rf"k = ({sympy.latex(v.m_dc)})({v.b_x}) {_signed(v.c_dc)}", h=1),
+            rf"k = {v.k}",
+        ],
+    )
+
+
 def _acd_dc(v: _AcdValues) -> PartText:
     surd = "" if v.dc.is_integer else " Leave your answer in simplest surd form."
     return PartText(
@@ -618,6 +629,7 @@ ACD_PARTS = (
     PartSpec("DB_DC", _acd_db_dc, default_marks=2),
     PartSpec("area_ratio", _acd_area_ratio, default_marks=4),
     PartSpec("A", _acd_a, default_marks=6),
+    PartSpec("k_show", _acd_k_show, default_marks=1, paper_only=True),
 )
 
 
@@ -1058,6 +1070,23 @@ def _dt_t(v: _DiameterTangentValues) -> PartText:
     return PartText(r"Determine the coordinates of $T$.", steps)
 
 
+def _dt_t_show(v: _DiameterTangentValues) -> PartText:
+    """ "T" with its coordinates printed: the substitution, the standard form, the
+    factors and y_T earn the marks, by hand."""
+    substituted, standard, *monic, factors, choose_x, y_t = _dt_t(v).memo_steps
+    return PartText(
+        rf"Show that $T$ is the point $({v.t[0]}; {v.t[1]})$.",
+        [
+            substituted,
+            standard,
+            *monic,
+            _ml(factors, h=1),
+            str(choose_x),
+            _ml(str(y_t), h=1),
+        ],
+    )
+
+
 def _dt_v(v: _DiameterTangentValues) -> PartText:
     (vx, vy), m, c = v.v, v.line_m, v.line_c
     return PartText(
@@ -1190,6 +1219,7 @@ DIAMETER_TANGENT_PARTS = (
     PartSpec("tangent", _dt_tangent, default_marks=5),
     PartSpec("chord", _dt_chord, default_marks=6),
     PartSpec("k_effect", _dt_k_effect, default_marks=1),
+    PartSpec("T_show", _dt_t_show, default_marks=4, paper_only=True),
 )
 
 

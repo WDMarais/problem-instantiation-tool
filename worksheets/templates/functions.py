@@ -1235,6 +1235,20 @@ def _pl_g(v: _ParabolaLineValues, *, conv: Conventions) -> PartText:
     )
 
 
+def _pl_g_show(v: _ParabolaLineValues, *, conv: Conventions) -> PartText:
+    """ "g" with its equation printed: the points, the gradient and the substitution
+    earn the marks, by hand."""
+    return PartText(
+        rf"Show that $g(x) = {_desc(v.g)}$.",
+        [
+            MemoLine(rf"C = (0;\ {v.cy}),\ B = ({v.r};\ 0)", hand=1),
+            MemoLine(rf"m = \dfrac{{{v.cy} - 0}}{{0 - {_par(v.r)}}} = {v.m}", hand=1),
+            MemoLine(rf"{v.cy} = ({v.m})(0) + c \;\Rightarrow\; c = {v.cy}", hand=1),
+            rf"g(x) = {_desc(v.g)}",
+        ],
+    )
+
+
 def _pl_f_vs_g(v: _ParabolaLineValues, *, conv: Conventions) -> PartText:
     lo, hi = sorted((0, v.r))
     rel, side = (conv.ge, "above") if v.a < 0 else (conv.le, "below")
@@ -1365,6 +1379,7 @@ PARABOLA_LINE_PARTS = (
     PartSpec("tangent_point", _pl_tangent_point, default_marks=4),
     PartSpec("k_tangent", _pl_k_tangent, default_marks=2),
     PartSpec("k_two_meets", _pl_k_two_meets, default_marks=3),
+    PartSpec("g_show", _pl_g_show, default_marks=3, paper_only=True),
 )
 
 
